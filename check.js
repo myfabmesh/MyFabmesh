@@ -3,8 +3,10 @@
    nombre de fils du processeur) ; la memoire video est DEDUITE du modele
    (gpu-database.js), jamais lue.
 
-   Verdicts (27/09/2026, alignes sur l'application) :
-   - local : Windows + NVIDIA de 12 Go ou plus -> l'IA tourne sur le PC ;
+   Verdicts (27/09/2026, alignes sur l'application ; 10/12/2026, audit PAQUET-08) :
+   - local : Windows + NVIDIA RTX 50 de 12 Go ou plus -> l'IA tourne sur le PC
+             (l'appli ne valide le moteur 3D local que sur RTX 50 : LOCAL_CAP_MIN = 12.0) ;
+   - ancienne : NVIDIA anterieure aux RTX 50 (RTX 30 / 40...) -> l'appli recommande le cloud ;
    - cloud : Windows + autre carte -> l'appli Windows passe en mode cloud ;
    - doute : memoire inconnue ou ambigue (portable, modeles en 8 OU 16 Go) ->
              l'appli verifie elle-meme au premier lancement ;
@@ -59,7 +61,9 @@
   function lookupGPU(raw) {
     var vendor = /NVIDIA/i.test(raw) ? 'NVIDIA' : /AMD|Radeon/i.test(raw) ? 'AMD'
                : /Intel/i.test(raw) ? 'Intel' : /Apple/i.test(raw) ? 'Apple' : 'Unknown';
-    var info = { name: cleanName(raw), vendor: vendor, vram: null, ambiguous: false };
+    var info = { name: cleanName(raw), vendor: vendor, vram: null, ambiguous: false,
+                 // 10/12 (audit PAQUET-08) : le moteur 3D local n'est valide que sur RTX 50 (capacite CUDA 12.0).
+                 rtx50: /RTX\s?50\d0/i.test(raw), serieConnue: /(RTX|GTX|Quadro|Tesla|RTX A)\s?\d/i.test(raw) };
     var db = window.GPU_DB || [];
     for (var i = 0; i < db.length; i++) {
       if (raw.indexOf(db[i].match) !== -1) { info.vram = db[i].vram; info.vendor = db[i].vendor || vendor; break; }
@@ -73,8 +77,10 @@
   function verdictFor(os, gpu) {
     if (os !== 'Windows 10/11') return 'web';
     if (!gpu || gpu.vendor !== 'NVIDIA') return 'cloud';
+    if (gpu.vram !== null && !gpu.ambiguous && gpu.vram < MIN_LOCAL_MB) return 'cloud';
+    if (!gpu.rtx50) return gpu.serieConnue ? 'ancienne' : 'doute';
     if (gpu.vram === null || gpu.ambiguous) return 'doute';
-    return gpu.vram >= MIN_LOCAL_MB ? 'local' : 'cloud';
+    return 'local';
   }
 
   var TEXTES = {
@@ -82,8 +88,10 @@
             'The Windows app uses your graphics card: unlimited generations, and it works offline once the AI models are downloaded.'],
     cloud: ['The Windows app works, in cloud mode',
             'Your graphics card is below the 12 GB NVIDIA card the local AI needs, so the app runs the AI on our servers. You pay with credits and see the price before each action. The web app works too.'],
+    ancienne: ['The Windows app works, in cloud mode',
+               'The local 3D engine is validated on NVIDIA RTX 50 series cards only, so on your card the app recommends cloud mode: the AI runs on our servers, you pay with credits and see the price before each action. The web app works too.'],
     doute: ['The Windows app works: locally or in cloud mode',
-            'Your browser does not tell us exactly how much video memory your card has. The app checks it at first launch: 12 GB or more and the AI runs on your PC, otherwise it switches to cloud mode.'],
+            'Your browser does not tell us exactly which card or how much video memory you have. The app checks it at first launch: an NVIDIA RTX 50 series card with 12 GB or more runs the AI on your PC, otherwise the app switches to cloud mode.'],
     web: ['Use the web app',
           'The Windows app needs Windows 10 or 11. The web app runs in your browser on any computer or tablet, with no graphics card needed.'],
   };
@@ -115,7 +123,7 @@
 
     var v = verdictFor(os, gpu);
     var box = document.getElementById('verdict');
-    box.className = 'verdict ' + v;
+    box.className = 'verdict ' + (v === 'ancienne' ? 'cloud' : v);   // meme presentation que le verdict cloud
     box.innerHTML = '<strong>' + TEXTES[v][0] + '</strong><p>' + TEXTES[v][1] + '</p>';
     document.getElementById('check-cta-row').innerHTML = v === 'web'
       ? lien(WEB_APP, 'Open the web app', true, false)

@@ -35,15 +35,15 @@
 <main class="legal">
 
   <h1>Privacy Policy</h1>
-  <div class="meta">Last updated: 2026-11-20 · MyFabmesh.AI Desktop &amp; Cloud · Published by Ayros Studio (Fabien Lacaze, France)</div>
+  <div class="meta">Last updated: 2026-12-10 · MyFabmesh.AI Desktop &amp; Cloud · Published by Ayros Studio (Fabien Lacaze, France)</div>
 
   <h2>TL;DR <span class="pill pill-good">user-friendly</span></h2>
   <ul>
     <li><strong>A MyFabmesh account is required the first time you use the installed Desktop app on a PC</strong> (2 PCs maximum per account, see 2.7). After that, generation in Local mode runs 100% on your machine and works offline (the app re-checks your activation online at least every 7 days).</li>
-    <li>Generated meshes and images are <strong>stored locally only</strong>, never uploaded.</li>
+    <li>In Local mode, generated meshes and images are <strong>stored locally only</strong>, never uploaded. Only a <strong>fingerprint</strong> of each creation (a few numbers that cannot rebuild the file) is registered with your account: section 2.8.</li>
     <li><strong>Anonymous usage statistics</strong> (on by default, one click to turn off) and <strong>optional prompt sharing</strong> (off by default): section 2.6.</li>
     <li>We collect <strong>anonymous crash reports</strong> via Sentry to fix bugs (no IP, no username, no machine name).</li>
-    <li>The first launch downloads ~15 GB of AI models from Hugging Face — that's a direct connection between your machine and Hugging Face, we don't proxy it.</li>
+    <li>The first launch downloads the AI models (about 23 to 83 GB depending on the install mode) and software components from their publishers (mainly Hugging Face, GitHub and PyTorch) — a direct connection between your machine and them, we don't proxy it (section 2.4).</li>
     <li>The <strong>Cloud version</strong> (when available) requires a Microsoft / email login and stores your project history server-side — explained in detail below.</li>
   </ul>
 
@@ -64,7 +64,7 @@
   <h3>2.1 Local mode <span class="pill pill-info">needs an NVIDIA GPU</span></h3>
   <p>Everything happens on your machine. In this mode:</p>
   <ul>
-    <li>An account is needed once, to activate the PC (section 2.7); after that Local mode works offline and sends your content nowhere (only a small activation check, at least every 7 days).</li>
+    <li>An account is needed once, to activate the PC (section 2.7); after that Local mode works offline and sends your content nowhere (only a small activation check, at least every 7 days, and the fingerprints of your creations, section 2.8).</li>
     <li>No reference image, prompt, mask or generated mesh leaves your computer — generation runs on your own GPU. Exceptions: the text of your prompts, if you turn on prompt sharing yourself (see 2.6); and two optional AI helpers that run on our servers and need your signed-in account — « Auto size » (sends the object name and notes you typed) and the animation realism review (sends small pictures of the animated skeleton, charged in credits). They run only when you use them; you can untick the review before generating an animation.</li>
     <li>No analytics SDK and no advertising identifier. The only usage measurement is the anonymous usage statistics described in 2.6 (on by default, you can turn them off in one click).</li>
     <li>No collection of your MAC address, serial number or hardware IDs. The only persistent identifiers are the crash-report installation ID (2.3) and the random PC identifier used for activation (2.7).</li>
@@ -111,14 +111,16 @@
 
   <h3>2.4 Third-party services the app talks to</h3>
   <ul>
-    <li><strong>Hugging Face Hub</strong> (huggingface.co): downloads ~15 GB of AI models on first run. Subject to <a href="https://huggingface.co/privacy">Hugging Face's own privacy policy</a>. We bundle a read-only public token so no personal account is needed on your side.</li>
+    <li><strong>Hugging Face Hub</strong> (huggingface.co): downloads the AI models on first run (about 23 to 83 GB depending on the install mode). Subject to <a href="https://huggingface.co/privacy">Hugging Face's own privacy policy</a>. We bundle a read-only public token so no personal account is needed on your side.</li>
     <li><strong>Sentry</strong> (sentry.io): receives the anonymous crash reports described above. Subject to <a href="https://sentry.io/privacy/">Sentry's privacy policy</a>.</li>
+    <li><strong>Software component downloads</strong>: during setup and when an engine is installed or updated, the app also downloads public software components from their publishers or distribution platforms (notably GitHub, PyTorch, PyPI and Blender). Like any download, these servers receive your PC's IP address and the technical details of the request; never your account, prompts or files. They act on their own behalf, under their own privacy policies.</li>
+    <li><strong>Microsoft Store</strong>: distributes and updates the app. Microsoft processes the data linked to your Microsoft account, the installation and the updates on its own behalf, under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</li>
   </ul>
 
   <h3>2.5 What's stored on your computer</h3>
   <ul>
     <li>App files in <code>%LOCALAPPDATA%\Programs\MyFabmesh.AI\</code> (about 200 MB).</li>
-    <li>AI models cache in <code>%USERPROFILE%\.cache\huggingface\hub\</code> (about 15-22 GB depending on install mode).</li>
+    <li>AI models cache in <code>%USERPROFILE%\.cache\huggingface\hub\</code> (about 23 to 83 GB depending on install mode).</li>
     <li>Your projects, meshes, and image versions in <code>%USERPROFILE%\Documents\MyFabmesh.AI\</code> (controlled by you).</li>
     <li>App settings in <code>%APPDATA%\fabmesh\</code> (preferences, logs, setup state).</li>
   </ul>
@@ -168,6 +170,30 @@
       (legitimate interest, GDPR Art. 6(1)(f)). <strong>Retention:</strong> until you free the PC or delete your account.</li>
   </ul>
 
+  <h3>2.8 Origin registry (fingerprints) <span class="pill pill-info">installed app and cloud</span></h3>
+  <p>
+    So that we can check, when needed, that an image, a 3D model or a rig was really created with MyFabmesh.AI (for example
+    if its origin is disputed or a generated content is misused), we keep a <strong>fingerprint</strong> of each creation that
+    carries the MyFabmesh AI marking. Nothing is added to the file.
+  </p>
+  <ul>
+    <li><strong>What is computed:</strong> for an image, a perceptual fingerprint (256 bits), a colour histogram and characteristic
+      points; for a 3D model, 131 values describing its shape and a fingerprint of its texture. These values cannot rebuild the image
+      or the model. An imported photo, without the AI marking, gets no fingerprint.</li>
+    <li><strong>Where:</strong> in Local mode the desktop app computes it on your PC and sends only the fingerprint, never the file
+      (queued while you are offline). In the cloud, it is computed on our servers from the generated file already stored there.</li>
+    <li><strong>Stored with it:</strong> the type of creation, the date, your account identifier and, depending on the case, the job
+      reference and the file path (cloud) or the random identifier of the activated PC (desktop, section 2.7).</li>
+    <li><strong>Who can see it:</strong> the service administrator only, to compare a file that is presented to us with the closest
+      fingerprint. The registry is not public.</li>
+    <li><strong>Legal basis:</strong> our legitimate interest (GDPR art. 6(1)(f)) in being able to establish the origin of the content
+      generated by the service and to answer a dispute or a misuse. You can object by emailing us (section 4); the desktop app does
+      not yet have a setting to turn this sending off.</li>
+    <li><strong>Retention:</strong> the fingerprint is kept with no time limit. When you delete your account, the link to your account,
+      the file path, the job reference and the PC identifier are erased: only the fingerprint remains, with nothing that links it to
+      you (the nightly backup keeps a copy for 14 days). The fingerprints linked to your account are included in « Download my data ».</li>
+  </ul>
+
   <h2>3. Cloud service <span class="pill pill-info">live</span></h2>
   <p>
     The cloud service is in operation. It is reached either from the web app or from
@@ -176,7 +202,7 @@
   </p>
   <ul>
     <li>We store your email, hashed password (handled by Supabase Auth), credit balance, payment history, and generation job history in a Supabase Postgres database hosted in the EU (Frankfurt).</li>
-    <li>Reference images, prompts and 3D meshes you send for processing are received by Modal Labs (GPU provider, United States) for the computation; the results are kept there for 30 days at most, and stored with the resulting files on Cloudflare R2. We never use them for training. No other third party receives your images or your prompts.</li>
+    <li>Reference images, prompts and 3D meshes you send for processing are received by Modal Labs (GPU provider, United States) for the computation; the results are kept there for 30 days at most, and stored with the resulting files on Cloudflare R2. We never use them for training. The text you type may also be sent to Cloudflare Workers AI (part of our host) to be translated into English and for the « Auto » helpers that write a description or estimate an object's size from the name and notes you typed. No other third party receives your images or your prompts.</li>
     <li>Payments are processed by Stripe; we never see your full card number.</li>
     <li>You can delete your Cloud account yourself at any time (Settings → Privacy &amp; data → « Delete my account »): your account, projects, meshes and images are deleted within seconds. Accounting records of payments are kept 6 years under a legal obligation, unlinked from you. The compute provider's technical copies and our nightly backups expire within 30 and 14 days.</li>
     <li>
@@ -201,11 +227,15 @@
   <h2>4. Your rights (GDPR / RGPD)</h2>
   <p>You can, at any time, by emailing <a href="mailto:myfabmesh@gmail.com">myfabmesh@gmail.com</a>:</p>
   <ul>
-    <li>Ask what personal data we hold about you (typically: your account, the list of your activated computers and, for Cloud, your history).</li>
-    <li>Request correction or deletion of that data.</li>
-    <li>Request that we stop sending crash reports from your installation.</li>
+    <li>Ask what personal data we hold about you (typically: your account, the list of your activated computers, the fingerprints of your creations and, for Cloud, your history), and receive a copy in a portable format (GDPR art. 15 and 20).</li>
+    <li>Request correction or deletion of that data (art. 16 and 17).</li>
+    <li>Ask us to restrict the processing of your data, for example while you contest its accuracy or object to it (art. 18).</li>
+    <li>Object to a processing based on our legitimate interest, such as the origin registry (2.8), crash reports or usage statistics (art. 21); you can also turn the latter two off yourself in Settings.</li>
+    <li>Withdraw a consent you gave (prompt sharing, diagnostic logs) at any time, without affecting what was done before (art. 7(3)).</li>
+    <li>Give instructions on what should happen to your data after your death (art. 85 of the French Data Protection Act).</li>
     <li>File a complaint with the CNIL (French data protection authority) if you believe we've mishandled your data.</li>
   </ul>
+  <p>We answer within one month of your request; this period can be extended by two months for a complex request, in which case we tell you why within the first month (GDPR art. 12(3)).</p>
 
   <h2>5. Children</h2>
   <p>
