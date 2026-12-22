@@ -8,8 +8,8 @@ MyFabmesh.AI is proprietary software: **its source code is not published here.**
 ## Get MyFabmesh.AI
 
 - **Windows app** — [Microsoft Store](https://apps.microsoft.com/detail/9PH6GT8XKQDW)
-- **In your browser** — [web app](https://myfabmesh.pages.dev/), nothing to install
-- **Will it run on my PC?** — [compatibility checker](https://myfabmesh.github.io/MyFabmesh/check.html)
+- **In your browser** — [web app](https://myfabmesh.com/), nothing to install
+- **Will it run on my PC?** — [compatibility checker](https://www.myfabmesh.com/check.html)
 
 ## What it does
 
@@ -20,8 +20,8 @@ MyFabmesh.AI is proprietary software: **its source code is not published here.**
 
 ## Legal
 
-- [Privacy policy](https://myfabmesh.github.io/MyFabmesh/privacy.html)
-- [Terms of use](https://myfabmesh.github.io/MyFabmesh/terms.html)
+- [Privacy policy](https://www.myfabmesh.com/privacy.html)
+- [Terms of use](https://www.myfabmesh.com/terms.html)
 - Contact: [myfabmesh@gmail.com](mailto:myfabmesh@gmail.com)
 
 © 2026 Ayros Studio. All rights reserved. The website content (text, images, 3D models) may not be reused without permission.

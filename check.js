@@ -18,7 +18,7 @@
 
   var MIN_LOCAL_MB = 12 * 1024;
   var WINDOWS_APP = 'https://apps.microsoft.com/detail/9PH6GT8XKQDW';
-  var WEB_APP = 'https://myfabmesh.pages.dev/';
+  var WEB_APP = 'https://myfabmesh.com/';
 
   function setRow(id, text, cls) {
     var el = document.getElementById(id);
