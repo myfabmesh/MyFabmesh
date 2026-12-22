@@ -22,6 +22,6 @@ MyFabmesh.AI is proprietary software: **its source code is not published here.**
 
 - [Privacy policy](https://www.myfabmesh.com/privacy.html)
 - [Terms of use](https://www.myfabmesh.com/terms.html)
-- Contact: [myfabmesh@gmail.com](mailto:myfabmesh@gmail.com)
+- Contact: [contact@myfabmesh.com](mailto:contact@myfabmesh.com)
 
 © 2026 Ayros Studio. All rights reserved. The website content (text, images, 3D models) may not be reused without permission.
