@@ -240,12 +240,13 @@
   }
   @media (max-width: 480px) {
     .etapes { grid-template-columns: 1fr; }
-    .top nav { gap: 14px; }
+    .top nav { gap: 14px; white-space: nowrap; }
+    .top nav a[href="#tools"], .top nav a[href="#editions"] { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <link rel="canonical" href="https://www.myfabmesh.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MyFabmesh.AI", "url": "https://www.myfabmesh.com/", "description": "Type a prompt or drop an image, get a textured 3D model, rig it and export it to Unreal, Blender or Unity. Windows app or web app.", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser, Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free credits on sign-up"}, "publisher": {"@type": "Organization", "name": "Ayros Studio"}, "sameAs": ["https://myfabmesh.com/", "https://apps.microsoft.com/detail/9PH6GT8XKQDW"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MyFabmesh.AI", "url": "https://www.myfabmesh.com/", "description": "Type a prompt or drop an image, get a textured 3D model, rig it and export it to Unreal, Blender or Unity. Windows app or web app.", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser, Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free credits on sign-up"}, "publisher": {"@type": "Organization", "name": "Ayros Studio"}, "sameAs": ["https://myfabmesh.com/"]}</script>
 </head>
 <body>
 
@@ -273,9 +274,9 @@
       <p class="sous">Describe an idea or drop a picture: get a textured 3D model, then rig and animate it. <strong>Everything stays editable</strong>, so you fix a detail instead of starting over.</p>
       <div class="actions">
         <a class="btn primaire" href="https://myfabmesh.com/">Try it in your browser</a>
-        <a class="btn" href="https://apps.microsoft.com/detail/9PH6GT8XKQDW" target="_blank" rel="noopener">Get the Windows app</a>
+        <a class="btn" id="btn-desktop-haut" href="#prix-desktop">Windows app: coming soon</a>
       </div>
-      <p class="note" style="margin-top:12px">Free credits on sign-up · <span id="note-desktop">Windows app free during the beta</span></p>
+      <p class="note" style="margin-top:12px">Free credits on sign-up · <span id="note-desktop">Windows app coming soon</span></p>
       <figure>
         <img src="screenshots/v2/hero.jpg" width="1280" height="720" alt="A red spider generated as a textured 3D model, shown in the MyFabmesh 3D viewer">
       </figure>
@@ -476,7 +477,7 @@
         <article class="edition">
           <span class="etiquette">Windows app</span>
           <h3>On your own PC</h3>
-          <div class="prix" id="prix-desktop">Free during the beta<small>then €89.99 one-time, no subscription</small></div>
+          <div class="prix" id="prix-desktop">Coming soon<small>€89.99 one-time, no subscription</small></div>
           <ul>
             <li>With an NVIDIA RTX 50 series card of 12 GB or more, the AI runs on your PC: unlimited images, 3D models and rigs</li>
             <li>On other PCs, the app switches to cloud mode, with credits</li>
@@ -485,7 +486,7 @@
             <li>Chat with it from Claude Code or Claude Desktop: describe what you want, Claude drives the app for you</li>
           </ul>
           <p class="note">Not sure your PC is powerful enough? <a href="check.html">Check it in 5 seconds</a>.</p>
-          <a class="btn" href="https://apps.microsoft.com/detail/9PH6GT8XKQDW" target="_blank" rel="noopener">Get it on Microsoft Store</a>
+          <a class="btn" id="btn-desktop" href="https://myfabmesh.com/">Try the web app meanwhile</a>
         </article>
       </div>
     </div>
@@ -496,7 +497,7 @@
       <h2>FAQ</h2>
       <details>
         <summary>Web app or Windows app?</summary>
-        <p>With an NVIDIA RTX 50 series card of 12 GB or more, take the Windows app: generations are unlimited on your card. On any other PC, both work with credits. On a Mac, use the web app.</p>
+        <p>With an NVIDIA RTX 50 series card of 12 GB or more, the Windows app (coming soon) will be the best choice: generations are unlimited on your card. On any other PC, both work with credits. On a Mac, use the web app. Until the Windows app is out, use the web app.</p>
       </details>
       <details>
         <summary>Can I use the Windows app from Claude Code?</summary>
@@ -535,7 +536,6 @@
   <p class="titre" style="display:flex;align-items:center;gap:8px"><img src="logo-symbole.png" alt="" width="96" height="96" style="width:26px;height:26px;border-radius:6px;flex:none">Try MyFabmesh</p>
   <div class="choix">
     <a class="btn primaire" href="https://myfabmesh.com/">Web app</a>
-    <a class="btn" href="https://apps.microsoft.com/detail/9PH6GT8XKQDW" target="_blank" rel="noopener">Windows app</a>
   </div>
 </aside>
 
@@ -846,7 +846,8 @@ window.__prechargerVues = () => document.querySelectorAll('.vue3d:not([data-mont
 })();
 </script>
 <script>
-// Prix de l'appli Windows : regle dans l'admin (Pricing), lu en direct.
+// Appli Windows : reglee dans l'admin (Pricing), lue en direct. 23/12/2026 (decision du proprietaire) : elle sortira PAYANTE, bientot.
+// desktop_gratuit = 1 : pas encore en vente, « Coming soon » ; 0 : en vente, prix et boutons vers le Microsoft Store.
 // En cas d'echec, le texte ecrit dans la page reste affiche.
 (function () {
   fetch('https://myfabmesh.com/api/pricing')
@@ -855,13 +856,17 @@ window.__prechargerVues = () => document.querySelectorAll('.vue3d:not([data-mont
       var p = d && d.prices; if (!p) return;
       var prix = (Number(p.desktop_prix_centimes) || 8999) / 100;
       var txt = prix.toLocaleString('en-IE', { style: 'currency', currency: 'EUR' });
-      var gratuit = Number(p.desktop_gratuit) !== 0;
+      var bientot = Number(p.desktop_gratuit) !== 0;
       var bloc = document.getElementById('prix-desktop');
       var note = document.getElementById('note-desktop');
-      if (bloc) bloc.innerHTML = gratuit
-        ? 'Free during the beta<small>then ' + txt + ' one-time, no subscription</small>'
+      if (bloc) bloc.innerHTML = bientot
+        ? 'Coming soon<small>' + txt + ' one-time, no subscription</small>'
         : txt + '<small>one-time purchase, no subscription</small>';
-      if (note) note.textContent = gratuit ? 'Windows app free during the beta' : 'Windows app ' + txt + ' one-time';
+      if (note) note.textContent = bientot ? 'Windows app coming soon' : 'Windows app ' + txt + ' one-time';
+      if (!bientot) [['btn-desktop-haut', 'Get the Windows app'], ['btn-desktop', 'Get it on Microsoft Store']].forEach(function (x) {
+        var b = document.getElementById(x[0]); if (!b) return;
+        b.href = 'https://apps.microsoft.com/detail/9PH6GT8XKQDW'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = x[1];
+      });
     })
     .catch(function () {});
 })();
