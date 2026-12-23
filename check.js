@@ -4,9 +4,9 @@
    (gpu-database.js), jamais lue.
 
    Verdicts (27/09/2026, alignes sur l'application ; 10/12/2026, audit PAQUET-08) :
-   - local : Windows + NVIDIA RTX 50 de 12 Go ou plus -> l'IA tourne sur le PC
-             (l'appli ne valide le moteur 3D local que sur RTX 50 : LOCAL_CAP_MIN = 12.0) ;
-   - ancienne : NVIDIA anterieure aux RTX 50 (RTX 30 / 40...) -> l'appli recommande le cloud ;
+   - local : Windows + NVIDIA RTX 30, 40 ou 50 de 12 Go ou plus -> l'IA tourne sur le PC
+             (depuis la 1.0.125 : capacite CUDA 8.6 ou plus, apres un court essai automatique de la carte) ;
+   - ancienne : NVIDIA anterieure aux RTX 30 (RTX 20, GTX...) -> l'appli recommande le cloud ;
    - cloud : Windows + autre carte -> l'appli Windows passe en mode cloud ;
    - doute : memoire inconnue ou ambigue (portable, modeles en 8 OU 16 Go) ->
              l'appli verifie elle-meme au premier lancement ;
@@ -62,8 +62,8 @@
     var vendor = /NVIDIA/i.test(raw) ? 'NVIDIA' : /AMD|Radeon/i.test(raw) ? 'AMD'
                : /Intel/i.test(raw) ? 'Intel' : /Apple/i.test(raw) ? 'Apple' : 'Unknown';
     var info = { name: cleanName(raw), vendor: vendor, vram: null, ambiguous: false,
-                 // 10/12 (audit PAQUET-08) : le moteur 3D local n'est valide que sur RTX 50 (capacite CUDA 12.0).
-                 rtx50: /RTX\s?50\d0/i.test(raw), serieConnue: /(RTX|GTX|Quadro|Tesla|RTX A)\s?\d/i.test(raw) };
+                 // 23/12 (1.0.125) : le moteur 3D local accepte les RTX 30, 40 et 50 (capacite CUDA 8.6 ou plus).
+                 rtx50: /RTX\s?[345]0\d0/i.test(raw), serieConnue: /(RTX|GTX|Quadro|Tesla|RTX A)\s?\d/i.test(raw) };
     var db = window.GPU_DB || [];
     for (var i = 0; i < db.length; i++) {
       if (raw.indexOf(db[i].match) !== -1) { info.vram = db[i].vram; info.vendor = db[i].vendor || vendor; break; }
@@ -89,9 +89,9 @@
     cloud: ['The Windows app works, in cloud mode',
             'Your graphics card is below the 12 GB NVIDIA card the local AI needs, so the app runs the AI on our servers. You pay with credits and see the price before each action. The web app works too.'],
     ancienne: ['The Windows app works, in cloud mode',
-               'The local 3D engine is validated on NVIDIA RTX 50 series cards only, so on your card the app recommends cloud mode: the AI runs on our servers, you pay with credits and see the price before each action. The web app works too.'],
+               'The local 3D engine needs an NVIDIA RTX 30, 40 or 50 series card, so on your card the app recommends cloud mode: the AI runs on our servers, you pay with credits and see the price before each action. The web app works too.'],
     doute: ['The Windows app works: locally or in cloud mode',
-            'Your browser does not tell us exactly which card or how much video memory you have. The app checks it at first launch: an NVIDIA RTX 50 series card with 12 GB or more runs the AI on your PC, otherwise the app switches to cloud mode.'],
+            'Your browser does not tell us exactly which card or how much video memory you have. The app checks it at first launch: an NVIDIA RTX 30, 40 or 50 series card with 12 GB or more runs the AI on your PC (after a short automatic check of your card), otherwise the app switches to cloud mode.'],
     web: ['Use the web app',
           'The Windows app needs Windows 10 or 11. The web app runs in your browser on any computer or tablet, with no graphics card needed.'],
   };
