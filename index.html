@@ -4,465 +4,185 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' blob: data: https://myfabmesh.com; base-uri 'none'; form-action 'none'; object-src 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyFabmesh.AI — idea to game-ready 3D</title>
-<meta name="description" content="Type a prompt or drop an image, get a textured 3D model, rig it and export it to Unreal, Blender or Unity. Windows app or web app.">
+<title>MyFabmesh.com — idea to game-ready 3D</title>
+<meta name="description" content="Type a prompt or drop an image, get a textured 3D model, rig it, animate it and export it to Unreal, Blender or Unity. Windows app or web app.">
+<link rel="canonical" href="https://www.myfabmesh.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MyFabmesh.AI — idea to game-ready 3D">
+<meta property="og:title" content="MyFabmesh.com — idea to game-ready 3D">
 <meta property="og:description" content="Turn an idea into a textured 3D model, rigged and animated, ready for Unreal, Blender and Unity.">
 <meta property="og:url" content="https://www.myfabmesh.com/">
 <meta property="og:image" content="https://www.myfabmesh.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
+<meta name="robots" content="noindex">
 <style>
-  :root {
-    --bg-0: #0b0b14; --bg-1: #13131d; --bg-2: #1b1b29; --border: #2a2a40;
-    --text-0: #f5f5fa; --text-1: #c2c2d4; --text-2: #8a8aa3;
-    --accent: #a855f7; --accent-2: #e94560;
-    --grad: linear-gradient(135deg, #e94560, #a855f7);
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  /* les liens du menu s'arretent sous l'en-tete fixe (72 px) au lieu de cacher le titre */
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body {
-    background: var(--bg-0); color: var(--text-0);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
-  h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+:root{--fond:#12111b;--carte:#1c1a2b;--haut:#29263d;--trait:#37334f;--texte:#f6f4fb;--doux:#cbc6dc;--pale:#a19bb8;--vif:#c08bff;--bouton:#8b3df0;--vert:#5fe3d0;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--fond);color:var(--texte);font:17px/1.6 'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:hidden;padding-bottom:70px}
+a{color:inherit}img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--vif);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:24px}
+.top{position:sticky;top:0;background:var(--fond);border-bottom:1px solid var(--trait);z-index:20}.top .wrap{display:flex;gap:24px;align-items:center;height:66px}
+.brand{font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}.brand img{width:36px;height:36px;border-radius:9px}
+.top nav{display:flex;gap:22px;font-size:15px}.top nav a{text-decoration:none;color:var(--doux);white-space:nowrap}.top nav a:hover,.top nav a.ici{color:var(--texte)}
+.btn{display:inline-block;padding:12px 20px;border-radius:11px;background:var(--haut);font-weight:600;text-decoration:none;font-size:16px;white-space:nowrap;border:0;color:inherit;cursor:pointer;font-family:inherit}.btn:hover{background:var(--trait)}
+.btn.primaire{background:var(--bouton);color:#fff}.btn.primaire:hover{background:#9b55f5}.top .btn{padding:9px 15px;font-size:15px}
+h1,h2{line-height:1.1;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(36px,5.2vw,66px)}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:20px;line-height:1.3}
+p{color:var(--doux)}.note{font-size:14px;color:var(--pale)}
+.vue{position:relative;display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--carte)}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vue img.ap{animation:alt 7s infinite;animation-delay:calc(var(--i,0)*-.61s)}
+@keyframes alt{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.vue .vide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-weight:700;font-size:15px;color:var(--pale);background:radial-gradient(circle at 30% 20%,#3a3556,#1c1a2b 75%)}
+.vue em{position:absolute;left:8px;top:8px;font:600 11px/1 inherit;font-style:normal;padding:5px 7px;border-radius:6px;background:var(--bouton);color:#fff}
+.outil{display:block;text-decoration:none;transition:transform .2s}.outil:hover{transform:translateY(-3px)}.outil b{display:block;margin-top:8px;font-size:15px;line-height:1.3}.outil small{display:block;color:var(--pale);font-size:13px;line-height:1.4;margin-top:2px}
+.t{display:inline-block;font:600 12px/1 inherit;font-style:normal;padding:5px 8px;border-radius:6px;margin:6px 6px 0 0;background:var(--haut)}.t.cl{color:var(--vif)}.t.pc{color:var(--vert)}
+.vue3d{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 52%,#4a4664,#1c1a2b 72%)}.vue3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.aide3d{position:absolute;right:10px;bottom:10px;font-size:13px;padding:2px 9px;border-radius:7px;background:rgba(18,17,27,.8);color:var(--doux);pointer-events:none}
+.clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.clips button{font:600 14px/1 inherit;padding:9px 13px;border-radius:9px;border:0;background:var(--haut);color:var(--doux);cursor:pointer}.clips button.on{background:var(--bouton);color:#fff}
+.compare{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--carte);--x:50%;touch-action:pan-y}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.compare img.avant{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compare i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 0 1px #0005,0 0 12px #0006}
+.compare i::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='none' stroke='%2312111b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14l-7 7 7 7M26 14l7 7-7 7'/%3E%3C/svg%3E") center/42px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;opacity:0;cursor:ew-resize}
+.compare:has(input:focus-visible){outline:2px solid var(--vif);outline-offset:3px}
+.compare u{position:absolute;bottom:14px;padding:4px 11px;border-radius:8px;background:rgba(18,17,27,.82);font-size:14px;font-weight:600;text-decoration:none;pointer-events:none}
+.compare u:first-of-type{left:14px}.compare u:last-of-type{right:14px}
+.loupe{border:0;padding:0;background:var(--carte);color:var(--texte);border-radius:22px;width:min(1080px,94vw);max-height:92vh;overflow:auto}.loupe::backdrop{background:#000b}
+.loupe .in{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;padding:22px;align-items:center}.loupe .sc>*{border-radius:16px}.loupe .sc .vue img{animation:none}.loupe h2{font-size:32px}.loupe p{margin-top:10px}.loupe .quand{font-size:15px;color:var(--pale)}
+.loupe .btn{margin:16px 8px 0 0}.loupe .x{position:sticky;float:right;top:10px;margin:10px;z-index:3;width:40px;height:40px;border-radius:99px;border:0;background:var(--haut);color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:760px){.loupe .in{grid-template-columns:1fr;gap:14px;padding:14px}}
+.schema{display:grid;grid-template-columns:minmax(0,.8fr) 46px minmax(0,1.15fr) 46px minmax(0,1.25fr) 46px minmax(0,1.05fr);align-items:stretch;margin:8px 0 40px}
+.schema .col{display:flex;flex-direction:column;justify-content:center;gap:14px}.schema .bo{background:var(--carte);border-radius:16px;padding:16px 18px;border:1px solid var(--trait)}
+.schema .bo b{display:block;font-size:17px;line-height:1.25}.schema .bo span{display:block;font-size:14px;line-height:1.45;color:var(--doux);margin-top:4px}.schema .bo small{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.schema .nuage small{color:var(--vif)}.schema .pc small{color:var(--vert)}.schema .nuage{border-color:var(--vif)}.schema .pc{border-color:var(--vert)}.schema .ou{align-self:center;font-size:13px;color:var(--pale);margin:-8px 0}
+.schema .coeur{background:var(--haut)}.schema .pas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.schema .pas a{display:block;text-decoration:none;background:var(--fond);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}.schema .pas a i{font-style:normal;color:var(--vif);margin-right:6px}
+.schema .marche{border-color:var(--bouton);background:#8b3df022}.schema svg{width:100%;height:100%;min-height:120px}.schema path{fill:none;stroke:var(--pale);stroke-width:2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke;animation:coule 1.2s linear infinite}@keyframes coule{to{stroke-dashoffset:-11}}
+@media(max-width:1000px){.schema{grid-template-columns:1fr;gap:0;text-align:left}.schema svg{display:none}.schema .col{margin-top:30px;position:relative}.schema .col:first-child{margin-top:0}.schema .col:not(:first-child)::before{content:'↓';position:absolute;top:-28px;left:50%;color:var(--pale)}}
+.choixm{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:13px;background:#000c;border:1px solid var(--trait);font-size:14px}
+.choixm a{padding:8px 13px;border-radius:9px;text-decoration:none;color:var(--doux);white-space:nowrap}.choixm a.ici{background:var(--bouton);color:#fff}
+@media(max-width:760px){.wrap{padding-inline:16px}.top nav{display:none}.choixm a span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vue img.ap{animation:none}*{animation-duration:.01ms!important}}
 
-  /* en-tete */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(11, 11, 20, 0.88);
-         backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-  .top .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
-  .brand { font-weight: 800; font-size: 21px; text-decoration: none; display: inline-flex; align-items: center; }
-  .brand b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .top nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; }
-  .top nav a { color: var(--text-1); text-decoration: none; }
-  .top nav a:hover { color: var(--text-0); }
+.hero{padding:60px 0 30px;text-align:center}.hero h1{margin-inline:auto;max-width:17ch}.hero p{max-width:60ch;margin:16px auto 0;font-size:19px}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.recit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:30px}
+.scene{position:sticky;top:96px}.scene .cadre{position:relative}.scene .vue3d{aspect-ratio:4/3;border-radius:22px}
+.scene .grand{position:absolute;inset:0;z-index:3;border-radius:22px;overflow:hidden;background:var(--carte);display:none}.scene.outil .grand{display:block}.scene .grand>*{width:100%;height:100%;border-radius:0;aspect-ratio:auto}.scene .grand .vue img.ap{animation-duration:3.2s;animation-delay:0s}
+.scene .fiche{display:none;margin-top:14px;min-height:150px}.scene.outil .fiche{display:block}.scene.outil .clips,.scene.outil .fil{display:none}.fiche h3{font-size:26px}.fiche p{margin-top:4px;font-size:16px}.fiche .quand{font-size:14px;color:var(--pale)}.fiche .btn{margin:12px 8px 0 0;padding:9px 14px;font-size:15px}
+.pastille.vu{background:var(--bouton)}.pastille.fixe{outline:2px solid #fff;outline-offset:1px}.scene .photo{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#fff;transition:opacity .5s;z-index:2}.scene .photo img{width:100%;height:100%;object-fit:contain}
+.scene[data-e="image"] .photo{opacity:1}.scene .photo{opacity:0;pointer-events:none}
+.fil{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.fil a{text-decoration:none;font-size:14px;color:var(--pale);padding-top:10px;border-top:4px solid var(--haut)}.fil a.on{color:var(--texte);border-color:var(--vif)}.fil a b{display:block;font-size:16px}
+.scene .clips{min-height:36px}.scene:not([data-e="animation"]) .clips{visibility:hidden}
+.chap{min-height:92vh;padding-top:30px}.chap .k{color:var(--vif);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}.chap h2{margin-top:6px}.chap>p{font-size:19px;margin-top:12px;max-width:52ch}
+.chap .ex{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.chap .ex figure{margin:0}.chap .ex figcaption{font-size:14px;color:var(--pale);margin-top:6px}
+.chap h3{margin-top:30px;font-size:17px;color:var(--pale);font-weight:600}
+.pastilles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pastille{position:relative;display:flex;align-items:center;gap:9px;padding:5px 13px 5px 5px;border-radius:99px;background:var(--carte);text-decoration:none;font-size:15px;font-weight:600}
+.pastille .vue{width:40px;aspect-ratio:1;border-radius:99px;flex:none}.pastille .vue .vide{font-size:0}.pastille .vue em{display:none}.pastille .vue img.ap{animation:none}.pastille:hover,.pastille:focus-visible{background:var(--bouton)}
+.bulle{position:fixed;z-index:40;width:340px;padding:12px;border-radius:16px;background:var(--haut);box-shadow:0 18px 50px #000a;pointer-events:none;opacity:0;transition:opacity .15s}.bulle.on{opacity:1}.bulle .deux{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bulle .deux.un{grid-template-columns:1fr}.bulle .vue img.ap{animation:none}.bulle b{display:block;margin-top:9px}.bulle small{display:block;color:var(--doux);font-size:14px;line-height:1.45}
+#solution{padding-top:60px}.sol{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.sol article{background:var(--carte);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}.sol p{font-size:16px}.sol .btn{margin-top:auto;align-self:start}
+.sol2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.sol2 article{border:1px solid var(--trait);border-radius:18px;padding:22px}.sol2 p{font-size:16px;margin-top:6px}
+@media(max-width:900px){.recit{grid-template-columns:1fr;gap:10px}.scene{top:66px;z-index:9;background:var(--fond);padding:8px 0 10px;margin-inline:-16px;padding-inline:16px}.scene .cadre{max-width:250px;margin:0 auto}.fil a b{font-size:13px}.fil a span{display:none}.scene .clips{display:none}.chap{min-height:0;padding-top:44px}.sol,.sol2{grid-template-columns:1fr}.bulle{display:none}}
 
-  /* boutons */
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;
-         border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none;
-         border: 1px solid var(--border); background: var(--bg-2); color: var(--text-0); }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primaire { background: var(--grad); border-color: transparent; }
-  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .note { font-size: 13px; color: var(--text-2); }
+.m10{--fond:#eceef0;--carte:#ffffff;--haut:#dfe3e7;--trait:#b7bec6;--texte:#14171b;--doux:#39414a;--pale:#68717b;--vif:#d9480f;--bouton:#d9480f;--vert:#0b7285;color-scheme:light;background:var(--fond);color:var(--texte)}
+.m10 h1,.m10 h2,.m10 h3,.m10 .num,.m10 .fil b,.m10 .brand{font-family:Bahnschrift,'DIN Alternate','Arial Narrow','Segoe UI',sans-serif;font-stretch:88%;letter-spacing:0}
+.m10 .mono,.m10 .k,.m10 .fil span,.m10 figcaption,.m10 .aide3d,.m10 .t,.m10 .compare u,.m10 .barre5{font-family:'Cascadia Mono',Consolas,'Courier New',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.m10 .top{border-bottom:1.5px solid var(--texte)}.m10 .top nav a{color:var(--doux)}.m10 .top nav a:hover{color:var(--vif)}
+.m10 .btn{border-radius:3px;background:none;box-shadow:inset 0 0 0 1.5px var(--texte);color:var(--texte)}.m10 .btn:hover{background:var(--texte);color:#fff}
+.m10 .btn.primaire{background:var(--vif);box-shadow:none;color:#fff}.m10 .btn.primaire:hover{background:#b83c0a}
+.m10 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end;text-align:left;padding:52px 0 34px}
+.m10 .hero h1{margin:8px 0 0;max-width:13ch;font-size:clamp(40px,6vw,84px);line-height:.98;font-weight:700}.m10 .hero p{margin:18px 0 0;max-width:46ch}.m10 .actions{justify-content:flex-start}
+.m10 .sur{color:var(--vif);font-weight:700}
+.m10 .donnees{margin:0;border-top:1.5px solid var(--texte)}.m10 .donnees div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--trait)}
+.m10 .donnees dt{color:var(--pale)}.m10 .donnees dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.m10 .plan{border-top:1.5px solid var(--texte);border-bottom:1.5px solid var(--texte);padding:14px 0 6px;margin-bottom:34px}.m10 .plan svg{display:block;width:100%;height:auto}
+.m10 .plan .voie{fill:none;stroke:var(--texte);stroke-width:2}.m10 .plan .st{fill:var(--fond);stroke:var(--texte);stroke-width:2}.m10 .plan .pt{fill:var(--vif)}
+.m10 .plan text{fill:var(--texte);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px}.m10 .plan .g{font-family:Bahnschrift,'DIN Alternate','Arial Narrow',sans-serif;font-size:17px;font-weight:700}
+.m10 .plan .p{fill:var(--pale);font-size:12.5px}.m10 .plan .e{font-family:'Cascadia Mono',Consolas,monospace;font-size:11px;letter-spacing:.08em;fill:var(--vif);font-weight:700}
+.m10 .plan .n{font-family:Bahnschrift,'DIN Alternate',sans-serif;font-size:15px;font-weight:700;text-anchor:middle}
+.m10 .planm{display:none;margin:0;padding:0;list-style:none}.m10 .planm li{padding:9px 0;border-bottom:1px solid var(--trait)}.m10 .planm b{display:block}.m10 .planm span{color:var(--pale);font-size:14px}
+.m10 .recit{margin-top:0;gap:44px}
+.m10 .barre5{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:var(--texte);color:#fff}
+.m10 .scene .cadre{border:1.5px solid var(--texte);border-top:0}.m10 .scene .vue3d,.m10 .scene .photo,.m10 .scene .grand{border-radius:0}
+.m10 .vue3d{background-color:#23272c;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px;border-radius:3px}
+.m10 .aide3d{background:#14171bcc;color:#fff;border-radius:2px;font-size:11px}.m10 .vue,.m10 .compare{border-radius:3px}.m10 .vue .vide{background:var(--haut);color:var(--pale)}
+.m10 .fil{gap:0;margin-top:0;border:1.5px solid var(--texte);border-top:0}.m10 .fil a{padding:9px 10px;border-top:0;border-left:1px solid var(--trait);color:var(--pale)}.m10 .fil a:first-child{border-left:0}
+.m10 .fil a.on{background:var(--vif);color:#fff;border-color:var(--vif)}.m10 .fil a b{font-size:17px}.m10 .fil a.on span{color:#fff}
+.m10 .clips button{border-radius:3px;background:none;box-shadow:inset 0 0 0 1.5px var(--trait);color:var(--doux)}.m10 .clips button.on{background:var(--texte);box-shadow:none;color:#fff}
+.m10 .fiche h3{font-size:30px}.m10 .t{background:var(--haut);border-radius:2px;padding:5px 7px}.m10 .t.cl{color:#1864ab}.m10 .t.pc{color:var(--vert)}
+.m10 .chap{min-height:0;padding:26px 0 0;margin-top:40px;border-top:1.5px solid var(--texte)}.m10 .chap:first-child{margin-top:0}.m10 .chap:last-child{padding-bottom:40px}
+.m10 .chap header{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}.m10 .chap .num{font-size:92px;line-height:.8;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--texte)}
+.m10 .chap h2{margin:0;font-size:44px;line-height:1}.m10 .chap header p{margin:8px 0 0;font-size:17px;max-width:48ch}
+.m10 .chap .ex{margin-top:20px;gap:14px}.m10 .chap .ex figcaption{margin-top:7px;font-size:11px}
+.m10 .chap h3{margin-top:22px;color:var(--texte);font-size:15px;font-family:'Cascadia Mono',Consolas,monospace;font-stretch:normal;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--texte);padding-bottom:6px}
+.m10 .chap h3 span{color:var(--pale);font-weight:400;text-transform:none;letter-spacing:0;font-family:'Segoe UI',sans-serif;font-size:13px}
+.m10 .pastilles{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;gap:0 22px;margin-top:0}
+.m10 .pastille{border-radius:0;background:none;padding:5px 6px;border-bottom:1px solid var(--trait);font-weight:600;font-size:15px;gap:10px}
+.m10 .pastille .vue{width:34px;border-radius:2px}.m10 .pastille:hover,.m10 .pastille:focus-visible{background:var(--texte);color:#fff}.m10 .pastille.vu{background:var(--vif);color:#fff}
+.m10 #solution{padding-top:52px}.m10 .sol{gap:0;border-top:1.5px solid var(--texte);border-bottom:1.5px solid var(--texte);margin-top:22px}
+.m10 .sol article{background:none;border-radius:0;padding:22px 22px 22px 0;border-left:1px solid var(--trait);padding-left:22px}.m10 .sol article:first-child{border-left:0;padding-left:0}
+.m10 .sol2{gap:0;margin-top:0;border-bottom:1.5px solid var(--texte)}.m10 .sol2 article{border:0;border-radius:0;padding:18px 22px 18px 0}.m10 .sol2 article+article{border-left:1px solid var(--trait);padding-left:22px}
+.m10 .loupe{border-radius:3px}.m10 .choixm{border-radius:4px}.m10 .choixm a{border-radius:2px}.m10 .choixm a{color:#d5d9de}.m10 .choixm a.ici{background:var(--vif);color:#fff}
+@media(max-width:1000px){.m10 .hero{grid-template-columns:1fr;gap:26px}}
+@media(max-width:900px){.m10 .plan svg{display:none}.m10 .planm{display:block}.m10 .pastilles{grid-template-columns:1fr}.m10 .chap .num{font-size:60px}.m10 .chap h2{font-size:34px}.m10 .sol article,.m10 .sol2 article{border-left:0!important;padding-left:0!important;border-top:1px solid var(--trait)}.m10 .scene{background:var(--fond)}.m10 .barre5 span+span{display:none}}
 
-  /* hero */
-  .hero { padding-block: 64px 40px; text-align: center; }
-  .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -0.02em; }
-  .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p.sous { margin: 16px auto 0; max-width: 58ch; color: var(--text-1); font-size: 18px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
-  .hero figure { margin-top: 40px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-                 box-shadow: 0 30px 80px -30px rgba(168, 85, 247, 0.45); }
+.m10 h1,.m10 h2,.m10 h3,.m10 .brand,.m10 .fil b,.m10 .plan .g,.m10 .plan .n{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-stretch:normal}
+.m10 .mono,.m10 .k,.m10 .fil span,.m10 figcaption,.m10 .aide3d,.m10 .t,.m10 .compare u,.m10 .chap h3,.m10 .plan .e{font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px}
+.m10 .num,.m10 .sur,.m10 .barre5{display:none}.m10 .chap header{display:block}.m10 .chap h3{font-weight:600;font-size:15px}
+.m10 .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.08;max-width:17ch;font-weight:700}.m10 .chap h2{font-size:34px;line-height:1.15}
 
-  section { padding-block: 56px; }
-  section > .wrap > h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 8px; }
-  section > .wrap > p.intro { color: var(--text-1); margin-bottom: 32px; }
+.m10{--fond:#0d0c14;--carte:#17152299;--haut:#262338;--trait:#34304a;--texte:#f3f1f8;--doux:#c7c2d8;--pale:#9590ab;--vif:#b48cff;--bouton:#7c3aed;--vert:#5fe3d0;color-scheme:dark}
+.m10 .top{border-bottom:1px solid var(--trait)}.m10 .btn{border-radius:8px;box-shadow:inset 0 0 0 1px var(--trait);color:var(--texte)}.m10 .btn:hover{background:var(--haut);color:#fff}
+.m10 .btn.primaire{background:linear-gradient(90deg,#7c3aed,#a855f7);box-shadow:none}.m10 .btn.primaire:hover{background:#8b5cf6}
+.m10 .plan,.m10 .donnees,.m10 .sol,.m10 .sol2{border-color:var(--trait);border-width:1px}.m10 .plan .voie,.m10 .plan .st{stroke:#8f89a8;stroke-width:1.5}.m10 .plan .st{fill:#0d0c14}.m10 .plan text{fill:var(--texte)}.m10 .plan .p{fill:var(--pale)}.m10 .plan .e{fill:var(--vif)}
+.m10 .scene .cadre{border:1px solid var(--trait);border-radius:12px;overflow:hidden}.m10 .vue3d{background:#191726;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:40px 40px}
+.m10 .fil{border:1px solid var(--trait);border-radius:10px;overflow:hidden;margin-top:10px}.m10 .fil a.on{background:var(--bouton)}
+.m10 .chap{border:1px solid var(--trait);border-left:4px solid #ec4899;border-radius:12px;background:#161422;padding:20px 22px;margin-top:22px}
+.m10 .chap:nth-child(2){border-left-color:#3b82f6}.m10 .chap:nth-child(3){border-left-color:#22c55e}.m10 .chap:nth-child(4){border-left-color:#f59e0b}
+.m10 .chap h3{border:0;color:var(--pale);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:20px}.m10 .chap h3 span{display:none}
+.m10 .pastilles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.m10 .pastille{border:1px solid var(--trait);border-radius:8px;background:#0b0a11;padding:7px 9px;font-size:14px}
+.m10 .pastille:hover,.m10 .pastille:focus-visible{background:var(--haut);color:#fff;border-color:var(--vif)}.m10 .pastille.vu{background:var(--bouton);border-color:var(--bouton)}
+.m10 .vue .vide{background:#221f33}.m10 .t{background:#0b0a11}.m10 .t.cl{color:var(--vif)}.m10 .clips button{color:var(--doux)}.m10 .clips button.on{background:var(--bouton)}
+.m10 .sol article,.m10 .sol2 article{border-color:var(--trait)}.m10 .scene{background:var(--fond)}.m10 .choixm a.ici{background:var(--bouton)}
+@media(max-width:900px){.m10 .pastilles{grid-template-columns:1fr 1fr}}
 
-  /* etapes */
-  .etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: e; }
-  .etape { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-           display: flex; flex-direction: column; }
-  .etape img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-bottom: 1px solid var(--border); }
-  .etape div { padding: 16px; }
-  .etape h3 { font-size: 17px; margin-bottom: 6px; }
-  .etape h3 { display: flex; align-items: center; gap: 10px; }
-  .icone-etape { position: relative; flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px;
-                 border-radius: 50%; border: 2px solid var(--cat); color: var(--cat);
-                 background: color-mix(in srgb, var(--cat) 14%, var(--bg-1)); }
-  .icone-etape svg { width: 18px; height: 18px; }
-  .icone-etape b { position: absolute; right: -6px; bottom: -5px; min-width: 15px; height: 15px; padding: 0 3px;
-                   border-radius: 8px; font-size: 9px; line-height: 15px; text-align: center; color: #fff;
-                   background: var(--cat); box-shadow: 0 0 0 2px var(--bg-1); }
-  .etape { border-top: 3px solid var(--cat, var(--border)); }
-  .etape p { font-size: 14px; color: var(--text-1); }
+.m10 .hero2{padding:24px 0 0}.m10 .hero2 h1{font-size:clamp(32px,4vw,50px);line-height:1.08;max-width:none;font-weight:700}.m10 .hero2 p{font-size:18px;max-width:none;margin-top:8px}.m10 .hero2 .note{font-size:14px;margin-top:10px}
+.m10 .plan{border-top:1px solid var(--trait);border-bottom:0;margin:14px 0 0;padding-top:14px}.m10 .plan .pt{display:none}
+.m10 .vite{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:8px 0 30px}.m10 .recit{margin-top:18px}.m10 .tete-outils{margin:44px 0 0}.m10 .tete-outils h2{font-size:clamp(28px,3vw,38px);font-weight:700;margin:0}.m10 .tete-outils p{margin:6px 0 0;max-width:none;font-size:17px;color:var(--pale)}.m10 .recit>.fil{grid-column:1/-1;width:100%;margin:0}
+@media(max-width:900px){.m10 .chap{scroll-margin-top:330px}.m10 .titre-etape{font-size:18px!important;margin-bottom:8px!important}}
+.m10 .pres{margin-top:18px}.m10 .pres video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100vh - 250px);background:#0d0c14;border:1px solid var(--trait);border-radius:14px}
 
-  /* editions */
-  .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .edition { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
-             display: flex; flex-direction: column; gap: 14px; }
-  .edition .etiquette { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
-  .edition h3 { font-size: 22px; }
-  .edition .prix { font-size: 28px; font-weight: 800; }
-  .edition .prix small { font-size: 14px; font-weight: 500; color: var(--text-2); display: block; }
-  .edition ul { list-style: none; display: grid; gap: 8px; font-size: 15px; color: var(--text-1); }
-  .edition li { padding-left: 22px; position: relative; }
-  .edition li::before { content: '✓'; position: absolute; left: 0; color: #4ade80; font-weight: 700; }
-  .edition .btn { margin-top: auto; justify-content: center; }
-
-  /* galerie */
-  .galerie img { border: 1px solid var(--border); border-radius: var(--radius); }
-
-  /* faq */
-  .faq details { border-bottom: 1px solid var(--border); padding-block: 16px; }
-  .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  .faq summary::after { content: '+'; color: var(--text-2); font-weight: 400; }
-  .faq details[open] summary::after { content: '−'; }
-  .faq p { margin-top: 10px; color: var(--text-1); max-width: 70ch; }
-
-  footer { border-top: 1px solid var(--border); padding-block: 28px; font-size: 14px; color: var(--text-2); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
-  footer nav { display: flex; gap: 18px; margin-left: auto; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--text-0); }
-
-  /* outils : lignes image + texte, puces des noms d'outils */
-  .ligne { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; margin-top: 36px; }
-  .ligne.inverse { grid-template-columns: 1fr 1.25fr; }
-  .ligne.inverse figure { order: 2; }
-  .ligne figure img, .duo img { border: 1px solid var(--border); border-radius: var(--radius); width: 100%; }
-  .ligne h3 { font-size: 22px; margin-bottom: 8px; }
-  .ligne p { color: var(--text-1); margin-bottom: 14px; }
-  .puces { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
-  .puces li { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--bg-2);
-              border: 1px solid var(--border); color: var(--text-1); }
-  .puces li.ia { color: var(--text-0); border-color: transparent;
-                 background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, var(--grad) border-box; }
-  .puces li.ia::before { content: 'AI'; font-size: 10px; font-weight: 800; margin-right: 6px;
-                         background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .legende-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px;
-                    color: var(--text-2); margin: -18px 0 8px; }
-  .puce-ia, .puce-main { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
-  .puce-ia { border: 1px solid transparent; color: var(--text-0);
-             background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, var(--grad) border-box; }
-  .puce-main { border: 1px solid var(--border); background: var(--bg-2); color: var(--text-1); }
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-  .duo figcaption { font-size: 13px; color: var(--text-2); margin-top: 6px; }
-  .badge-beta { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; vertical-align: 6px;
-                padding: 2px 8px; border-radius: 999px; background: var(--grad); }
-  .bandeau { background: var(--bg-1); border-block: 1px solid var(--border); }
-  @media (max-width: 860px) {
-    .ligne, .ligne.inverse { grid-template-columns: 1fr; }
-    .ligne.inverse figure { order: 0; }
-    .duo { grid-template-columns: 1fr; }
-  }
-  /* visionneuse unique des outils : une page a la fois, en boucle */
-  .carrousel { position: relative; background: var(--bg-2); border: 1px solid var(--border);
-               border-radius: var(--radius); overflow: hidden; }
-  .diapo { display: none; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; padding: 22px; }
-  .diapo.active { display: grid; animation: fondu 0.5s ease; }
-  @keyframes fondu { from { opacity: 0.2; } to { opacity: 1; } }
-  .diapo-img { aspect-ratio: 16 / 11; display: grid; place-items: center; background: var(--bg-0);
-               border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-  .diapo-img img { width: 100%; height: 100%; object-fit: contain; }
-  .diapo .lieu { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
-  .diapo h3 { font-size: 24px; margin: 4px 0 8px; }
-  .diapo p { color: var(--text-1); margin-bottom: 14px; }
-  .carrousel-nav { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 0 18px; }
-  .fleche { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-1);
-            color: var(--text-0); font-size: 22px; line-height: 1; cursor: pointer; }
-  .fleche:hover { border-color: var(--accent); }
-  .points { display: flex; gap: 8px; }
-  .points button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--border); cursor: pointer; }
-  .points button.actif { background: var(--accent); width: 22px; border-radius: 5px; }
-  .fleche:focus-visible, .points button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 860px) { .diapo.active { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .diapo.active { animation: none; } }
-  /* etapes : photo zoomable, visionneuses 3D */
-  .etape .media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #1c1c28;
-                  border-bottom: 1px solid var(--border); }
-  .etape .media img { width: 100%; height: 100%; object-fit: cover; border: 0; aspect-ratio: auto;
-                      transition: transform 0.35s ease; }
-  .zoom { cursor: zoom-in; }
-  .zoom:hover img { transform: scale(1.8); }
-  .zoom img { transition: transform 0.35s ease; }
-  .diapo-img.zoom { cursor: zoom-in; }
-  .diapo-img.zoom img { transition: transform 0.35s ease; }
-  .vue3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
-  .vue3d.pret img { visibility: hidden; }
-  .aide3d { position: absolute; right: 8px; bottom: 8px; font-size: 11px; padding: 2px 8px; border-radius: 999px;
-            background: rgba(11, 11, 20, 0.75); color: var(--text-1); pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { .media.zoom:hover img, .diapo-img.zoom:hover img { transform: none; } }
-  .liste-ok { list-style: none; display: grid; gap: 8px; color: var(--text-1); }
-  .liste-ok li { padding-left: 22px; position: relative; }
-  .liste-ok li::before { content: '✓'; position: absolute; left: 0; color: #4ade80; font-weight: 700; }
-  #versions .ligne { margin-top: 0; }
-  /* infobulle des outils */
-  .puces li { cursor: help; }
-  .puces li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #info-outil { position: fixed; z-index: 50; max-width: 340px; padding: 10px 12px; border-radius: 10px;
-                display: flex; gap: 12px; align-items: flex-start;
-                border: 1.5px solid transparent; box-shadow: 0 12px 30px rgba(0,0,0,0.55), 0 0 0 4px rgba(168,85,247,0.12);
-                background: linear-gradient(#0f0f1a, #0f0f1a) padding-box, var(--grad) border-box;
-                pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
-  #info-outil.visible { opacity: 1; transform: none; }
-  #info-outil img { width: 72px; height: 72px; flex: none; object-fit: cover; border-radius: 8px;
-                    border: 1px solid var(--border); background: #1c1c28; }
-  #info-outil .texte { min-width: 0; }
-  #info-outil .cat { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-                     background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 3px; }
-  #info-outil .nom { display: block; font-weight: 700; font-size: 14px; margin-bottom: 2px; }
-  #info-outil .desc { display: block; font-size: 13px; color: var(--text-1); line-height: 1.45; }
-  @media (prefers-reduced-motion: reduce) { #info-outil { transition: none; } }
-  /* minuteur vertical : se remplit jusqu'au prochain changement de sujet */
-  .minuteur { position: absolute; z-index: 3; right: 6px; top: 10px; bottom: 10px; width: 4px; border-radius: 2px;
-              background: rgba(255, 255, 255, 0.12); overflow: hidden; pointer-events: none; }
-  .minuteur i { position: absolute; inset: 0; border-radius: 2px; background: var(--cat, var(--accent));
-                transform: scaleY(0); transform-origin: bottom; }
-  .minuteur.court i { animation: minuteur linear forwards; }
-  @keyframes minuteur { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  .bobine .aide3d { right: 18px; }
-  /* mini fenetre flottante : web ou Windows, toujours a portee de clic */
-  #essayer { position: fixed; z-index: 40; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-             width: 270px; max-width: calc(100vw - 32px); padding: 10px 12px 12px; border-radius: 12px;
-             border: 1.5px solid transparent;
-             background: linear-gradient(var(--bg-1), var(--bg-1)) padding-box, var(--grad) border-box;
-             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-             transition: opacity 0.25s, transform 0.25s; }
-  #essayer.cache { opacity: 0; transform: translateY(12px); pointer-events: none; }
-  #essayer .titre { font-weight: 700; font-size: 14px; margin: 0 22px 8px 0; }
-  #essayer .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  #essayer .btn { justify-content: center; padding: 7px 8px; font-size: 13px; }
-  #essayer .fermer { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border: 0; border-radius: 6px;
-                     background: transparent; color: var(--text-2); font-size: 16px; line-height: 1; cursor: pointer; }
-  #essayer .fermer:hover { color: var(--text-0); background: var(--bg-2); }
-  #essayer .fermer:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  @media (prefers-reduced-motion: reduce) { #essayer { transition: none; } }
-  /* machine a sous : deux sujets par etape, le suivant descend du haut */
-  .bobine > .panneau { position: absolute; inset: 0; transition: transform 0.9s cubic-bezier(0.25, 0.9, 0.3, 1.12); }
-  .bobine > .panneau.cache-haut { transform: translateY(-100%); }
-  .bobine > .panneau.cache-bas { transform: translateY(100%); }
-  .bobine > .panneau.sans-transition { transition: none; }
-  @media (prefers-reduced-motion: reduce) { .bobine > .panneau { transition: none; } }
-  /* entrees secondaires du menu : masquees avant que le menu passe sur deux lignes */
-  @media (max-width: 1000px) { .top nav a.opt2 { display: none; } }
-  @media (max-width: 860px) {
-    .etapes { grid-template-columns: 1fr 1fr; }
-    .editions { grid-template-columns: 1fr; }
-    .top nav a.opt { display: none; }
-  }
-  @media (max-width: 480px) {
-    .etapes { grid-template-columns: 1fr; }
-    .top nav { gap: 14px; white-space: nowrap; }
-    .top nav a[href="#tools"], .top nav a[href="#editions"] { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.m10 .scene.direct .grand,.m10 .scene.direct .photo{display:none!important}
+.compare i{box-shadow:0 0 0 1px #0005,0 0 12px #0006}.compare i::after{box-shadow:0 0 0 1px #0003,0 2px 10px #0007}
+.m10 .titre-etape{font-size:22px;font-weight:600;color:var(--texte);margin:0 0 14px;line-height:1.3}@media(min-width:901px){html:has(.m10){scroll-padding-top:70px}.m10 main>div>section[id]{scroll-margin-top:40px}.ruban.cache{transform:translateY(-120%)}.m10 .recit>div{position:relative}.m10 .recit{height:clamp(610px,calc(100vh - 100px),790px);align-items:stretch;grid-template-rows:auto minmax(0,1fr);row-gap:18px}.m10 .scene{position:static}
+.m10 .recit>div{margin-top:43px;overflow-y:auto;padding-right:14px;scrollbar-width:thin;scrollbar-color:#6d5aa8 transparent;border-bottom:1px solid var(--trait)}.m10 .recit>div:focus-visible{outline:2px solid var(--vif)}
+.m10 .scene .vue3d{aspect-ratio:auto;height:clamp(250px,calc(100vh - 425px),480px)}.m10 .chap:last-child{margin-bottom:24px}}.m10 .vite figure{margin:0;position:relative}.m10 .vite .vue{border-radius:12px;border:1px solid var(--trait)}
+.m10 .vite figure+figure::before{content:'→';position:absolute;left:-19px;top:34%;color:var(--pale);font-size:18px}.m10 .vite figcaption{font-size:16px;color:var(--doux);margin-top:10px;line-height:1.45;font-family:inherit;text-transform:none;letter-spacing:0}
+.m10 .vite figcaption b{display:block;color:var(--texte);font-size:21px;margin-bottom:3px}.m10 .bulle2{position:absolute;left:10px;top:10px;background:#0d0c14;color:#fff;border:1px solid var(--vif);border-radius:10px 10px 10px 2px;padding:5px 10px;font-size:14px}
+@media(max-width:900px){.m10 .vite{grid-template-columns:1fr 1fr}.m10 .vite figure+figure::before{display:none}}
+.m10 .plan .st{transition:fill .25s,stroke .25s}.m10 .plan .st.fait{fill:#4c2f8f;stroke:#8f6fe0}.m10 .plan .st.ici{fill:var(--bouton);stroke:#fff;stroke-width:2.5;animation:battre 1.6s ease-in-out infinite}
+.m10 .plan text.n.fait,.m10 .plan text.n.ici{fill:#fff}@keyframes battre{0%,100%{stroke-width:2.5}50%{stroke-width:7;stroke:#b48cff}}
+.ruban [data-k].fait{color:var(--doux)}.ruban span[data-k].ici,.ruban a[data-k].ici{color:#fff;background:var(--bouton);padding:5px 9px;border-radius:7px}.ruban span[data-k].ici b{color:#fff}
+@media(prefers-reduced-motion:reduce){.m10 .plan .st.ici{animation:none}}
+.m10{padding-bottom:0}html:has(.m10){scroll-padding-top:128px}
+.ruban{position:fixed;top:67px;left:0;right:0;z-index:15;background:#0d0c14f5;border-bottom:1px solid var(--trait);transform:translateY(-120%);transition:transform .2s;font-size:14px}.ruban.on{transform:none}
+.ruban .wrap{display:flex;align-items:center;gap:10px;height:42px;overflow-x:auto;white-space:nowrap}.ruban span{color:var(--pale)}.ruban i{font-style:normal;color:var(--trait)}.ruban .nu{color:var(--vif)}.ruban .pc{color:var(--vert)}
+.ruban a{text-decoration:none;color:var(--doux);padding:5px 9px;border-radius:7px}.ruban a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:99px;border:1px solid var(--pale);font-size:12px;margin-right:6px}
+.ruban a.on{background:var(--bouton);color:#fff}.ruban a.on b{border-color:#fff}.ruban a:hover{color:#fff}
+.m10 .scene{top:126px}
+@media(max-width:900px){.ruban span,.ruban span+i{display:none}.m10 .scene{top:108px}}.m10 main>div>section[id]{scroll-margin-top:84px}
+.m10 #solution,.m10 #editions,.m10 #faq{padding-top:64px}.m10 #solution h2,.m10 #editions h2,.m10 #faq h2{font-size:34px}.m10 .intro{margin-top:8px}
+.m10 .sol{border:0;gap:16px;margin-top:20px}.m10 .sol article{border:1px solid var(--trait)!important;border-radius:12px;background:#161422;padding:22px!important}
+.m10 .editions{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.m10 .edition{background:#161422;border:1px solid var(--trait);border-radius:12px;padding:28px;display:flex;flex-direction:column}
+.m10 .etiquette{color:var(--pale);font-size:15px}.m10 .edition h3{font-size:26px}.m10 .prix{font-size:24px;font-weight:700;margin:12px 0}.m10 .prix small{display:block;font-size:15px;font-weight:400;color:var(--pale)}
+.m10 .edition ul{padding-left:20px;color:var(--doux);display:grid;gap:8px;font-size:16px;margin-bottom:22px}.m10 .edition .btn{margin-top:auto;align-self:start}.m10 .edition .note{margin:0 0 14px}
+.m10 details{border-bottom:1px solid var(--trait);padding:16px 0}.m10 details:first-of-type{margin-top:16px}.m10 summary{cursor:pointer;font-weight:600;font-size:18px}.m10 details p{margin-top:10px;max-width:72ch;font-size:16px}
+.m10 footer{margin-top:80px;border-top:1px solid var(--trait);padding:24px 0 40px;color:var(--pale);font-size:15px}.m10 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}.m10 footer nav{display:flex;gap:20px}
+@media(max-width:760px){.m10 .editions{grid-template-columns:1fr}.m10 .edition{padding:22px}}
 </style>
-<link rel="canonical" href="https://www.myfabmesh.com/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MyFabmesh.AI", "url": "https://www.myfabmesh.com/", "description": "Type a prompt or drop an image, get a textured 3D model, rig it and export it to Unreal, Blender or Unity. Windows app or web app.", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser, Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free credits on sign-up"}, "publisher": {"@type": "Organization", "name": "Ayros Studio"}, "sameAs": ["https://myfabmesh.com/"]}</script>
 </head>
-<body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#"><img src="logo-symbole.png" alt="" width="96" height="96" style="width:46px;height:46px;border-radius:22%;margin-right:12px;flex:none">MyFabmesh<b>.AI</b></a>
-    <nav>
-      <a class="opt" href="#how">How it works</a>
-      <a href="#tools">Tools</a>
-      <a class="opt opt2" href="#projects">Projects</a>
-      <a class="opt opt2" href="#versions">Versions</a>
-      <a class="opt opt2" href="#export">Export</a>
-      <a class="opt" href="#marketplace">Marketplace</a>
-      <a class="opt opt2" href="#payments">Payments</a>
-      <a href="#editions">Web or Windows</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h1>From an idea to a <span>game-ready 3D model</span></h1>
-      <p class="sous">Describe an idea or drop a picture: get a textured 3D model, then rig and animate it. <strong>Everything stays editable</strong>, so you fix a detail instead of starting over.</p>
-      <div class="actions">
-        <a class="btn primaire" href="https://myfabmesh.com/">Try it in your browser</a>
-        <a class="btn" id="btn-desktop-haut" href="#prix-desktop">Windows app: coming soon</a>
-      </div>
-      <p class="note" style="margin-top:12px">Free credits on sign-up · <span id="note-desktop">Windows app coming soon</span></p>
-      <figure>
-        <img src="screenshots/v2/hero.jpg" width="1280" height="720" alt="A red spider generated as a textured 3D model, shown in the MyFabmesh 3D viewer">
-      </figure>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <p class="intro">From idea to animated model in four steps. Edit each result in its 2D or 3D viewer and redo only what you need.</p>
-      <div class="etapes">
-        <article class="etape" style="--cat:#4a90e2">
-          <div class="media bobine"><div class="panneau zoom"><img src="screenshots/v2/etape1-image.jpg" alt="A generated spider image" loading="lazy"></div><div class="panneau zoom cache-haut"><img src="screenshots/v2/guerrier-image.jpg" alt="A generated warrior image" loading="lazy"></div></div>
-          <div>
-            <h3><span class="icone-etape" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M4.5 17.5l5-5 3.5 3.5 2.5-2.5 4 4"/></svg><b>1</b></span>Image</h3>
-            <p>Write a prompt or import a picture, then refine it with the image tools.</p>
-          </div>
-        </article>
-        <article class="etape" style="--cat:#c35ce0">
-          <div class="media bobine"><div class="panneau vue3d" data-glb="modeles/araignee-maillage.glb" data-mode="mesh"><img src="screenshots/v2/etape2-3d.jpg" alt="The spider as a textured 3D model" loading="lazy"><span class="aide3d">Loading 3D…</span></div><div class="panneau vue3d cache-haut" data-glb="modeles/guerrier-maillage.glb" data-mode="mesh"><img src="screenshots/v2/etape-3d.jpg" alt="The warrior as a textured 3D model" loading="lazy"><span class="aide3d">Loading 3D…</span></div></div>
-          <div>
-            <h3><span class="icone-etape" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8.2 4.6v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M12 12l8.2-4.6M12 12v9.2M12 12L3.8 7.4"/><path d="M8 5.1l8.1 4.6M16 5.1L7.9 9.7" stroke-opacity="0.45"/></svg><b>2</b></span>3D Mesh</h3>
-            <p>One click turns the image into a textured model, up to 8K textures and 10 million triangles.</p>
-          </div>
-        </article>
-        <article class="etape" style="--cat:#f08a24">
-          <div class="media bobine"><div class="panneau vue3d" data-glb="modeles/araignee-rig.glb" data-mode="rig"><img src="screenshots/v2/etape3-rig.jpg" alt="The spider with its automatic skeleton" loading="lazy"><span class="aide3d">Loading 3D…</span></div><div class="panneau vue3d cache-haut" data-glb="modeles/guerrier-rig.glb" data-mode="rig"><img src="screenshots/v2/etape-rig.jpg" alt="The warrior with its automatic skeleton" loading="lazy"><span class="aide3d">Loading 3D…</span></div></div>
-          <div>
-            <h3><span class="icone-etape" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.3" r="2.1"/><path d="M12 6.4v7.2M12 8.8l-4.3 3.1M12 8.8l4.3 3.1M12 13.6l-3.2 6.4M12 13.6l3.2 6.4"/><g fill="currentColor" stroke="none"><circle cx="7.7" cy="11.9" r="1.3"/><circle cx="16.3" cy="11.9" r="1.3"/><circle cx="12" cy="13.6" r="1.3"/><circle cx="8.8" cy="20" r="1.2"/><circle cx="15.2" cy="20" r="1.2"/></g></svg><b>3</b></span>Rig</h3>
-            <p>An automatic skeleton for any body, not just humans: animals, insects, creatures. Adjustable point by point.</p>
-          </div>
-        </article>
-        <article class="etape" style="--cat:#22c55e">
-          <div class="media bobine"><div class="panneau vue3d" data-glb="modeles/araignee-animation.glb" data-mode="anim"><img src="screenshots/v2/etape4-animation.jpg" alt="The spider walking" loading="lazy"><span class="aide3d">Loading 3D…</span></div><div class="panneau vue3d cache-haut" data-glb="modeles/guerrier-animation.glb" data-mode="anim"><img src="screenshots/v2/etape-3d.jpg" alt="The warrior walking" loading="lazy"><span class="aide3d">Loading 3D…</span></div></div>
-          <div>
-            <h3><span class="icone-etape" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="2.1"/><path d="M14 7.2l-2.3 5.2 3.2 3-1.3 5.6M11.7 12.4l-3.4 1.2M14 7.9l4.1 2.4M14.9 15.4l4.3 1.4"/><path d="M2.8 8.5h4.4M2 12.2h4.3M3.4 16h3.4" stroke-opacity="0.55"/></svg><b>4</b></span>Animation</h3>
-            <p>More than a dozen clips with styles, adapted to the species and previewed live on your rig: walk, trot, run, jump, attack, death…</p>
-          </div>
-        </article>
-      </div>
-      <p class="note" style="margin-top:12px;text-align:center;font-style:italic">Steps 2 to 4 are live 3D viewers: drag to rotate, scroll to zoom. Models are reduced to about 400,000 triangles for display; the app exports the full model.</p>
-    </div>
-  </section>
-
-  <section id="tools" class="bandeau">
-    <div class="wrap">
-      <h2>Tools</h2>
-      <p class="intro"><strong>Edit anything you generate.</strong> Fix a detail right in the 2D or 3D viewer instead of starting over.<br>AI tools do the work for you; manual tools give you full control.</p>
-      <div class="carrousel" id="carrousel" aria-roledescription="carousel" aria-label="The editing tools">
-        <figure class="diapo active" aria-roledescription="slide" aria-label="1 / 6">
-          <div class="diapo-img zoom"><img src="screenshots/v2/outils-image.jpg" alt="Image generated from a prompt, with the image tools next to it"></div>
-          <figcaption>
-            <span class="lieu">2D viewer</span>
-            <h3>Image tools</h3>
-            <p>Let the AI repaint, restyle or clean the picture, or retouch it yourself with brush, mask and clone.</p>
-            <ul class="puces"><li class="ia">Modify</li><li class="ia">Auto inpaint</li><li class="ia">Remove background</li><li class="ia">Upscale</li><li class="ia">Style</li><li class="ia">Face fix</li><li class="ia">Outfits</li><li class="ia">Recolor</li><li class="ia">Age</li><li class="ia">Multi-views</li><li class="ia">Variants</li><li>Auto symmetry</li><li>Mask</li><li>Clone stamp</li><li>Crop</li><li>Cut / paste</li><li>Extend</li><li>Brightness</li><li>Color pick</li><li>Blur / sharpen</li><li>Symmetrize</li><li data-outil="paint-image">Paint</li></ul>
-          </figcaption>
-        </figure>
-        <figure class="diapo" aria-roledescription="slide" aria-label="2 / 6">
-          <div class="diapo-img zoom"><img src="screenshots/v2/outils-3d.jpg" alt="Textured 3D spider with the 3D tools next to it" loading="lazy"></div>
-          <figcaption>
-            <span class="lieu">3D viewer</span>
-            <h3>3D tools</h3>
-            <p>AI re-texturing, reshaping and part detection, automatic repairs, and hands-on sculpting, painting and cloning on the surface.</p>
-            <ul class="puces"><li class="ia">Texture variants</li><li class="ia">Sharpen texture</li><li class="ia">Re-texture</li><li class="ia">Re-texture a region</li><li class="ia">Reshape a region</li><li class="ia">Segment parts</li><li class="ia">Name the zones</li><li>Re-bake from photo</li><li>Smooth</li><li>Triangle count</li><li>Subdivide</li><li>Fix normals</li><li>Fill holes</li><li>Watertight</li><li>Explode</li><li>3D construction stages</li><li>Pivot</li><li>Sculpt</li><li>Paint</li><li>Emissive paint</li><li>Select</li><li data-outil="clone-texture">Clone stamp</li><li>Resize</li><li data-outil="symmetrize-3d">Symmetrize</li><li>Decals</li><li data-outil="recolor-3d">Recolor</li><li>Material adjust</li></ul>
-          </figcaption>
-        </figure>
-        <figure class="diapo" aria-roledescription="slide" aria-label="3 / 6">
-          <div class="diapo-img zoom"><img src="screenshots/v2/reglages-3d.jpg" alt="3D creation settings with Auto settings enabled" loading="lazy"></div>
-          <figcaption>
-            <span class="lieu">Before generating</span>
-            <h3>Smart settings</h3>
-            <p>By default the app picks the quality and triangle count for your subject. Tick Manual settings to set every option yourself, with its price shown.</p>
-            <ul class="puces"><li class="ia">Auto settings</li><li class="ia">Auto-rectify</li><li>Quality preset</li><li>Max triangles</li><li>Fine geometry</li><li>Sharp edges</li><li>Texture smooth</li><li>8K sharpening</li><li>Normal map</li></ul>
-          </figcaption>
-        </figure>
-        <figure class="diapo" aria-roledescription="slide" aria-label="4 / 6">
-          <div class="diapo-img zoom"><img src="screenshots/v2/etape-rig.jpg" alt="Skeleton editor on a warrior, front and side views" loading="lazy"></div>
-          <figcaption>
-            <span class="lieu">3D viewer</span>
-            <h3>Rig a character</h3>
-            <p>Built automatically. Move, add or remove points in the front and side views, repaint what each bone moves, then rebuild the rig around your changes.</p>
-            <ul class="puces"><li class="ia">Automatic skeleton</li><li class="ia">Re-skin only</li><li>Move points</li><li>Add or remove points</li><li>Relink bones</li><li>Adjust bones by hand</li><li>Skin weights</li><li>Undo / redo</li><li>Export to Unreal</li></ul>
-          </figcaption>
-        </figure>
-        <figure class="diapo" aria-roledescription="slide" aria-label="5 / 6">
-          <div class="diapo-img zoom"><img src="screenshots/v2/rig-araignee.jpg" alt="Skeleton editor on an eight-legged spider" loading="lazy"></div>
-          <figcaption>
-            <span class="lieu">3D viewer</span>
-            <h3>Rig any creature</h3>
-            <p>Two legs or eight: the skeleton adapts to the body, and every point stays editable.</p>
-            <ul class="puces"><li>Humans</li><li>Animals</li><li>Insects</li><li>Creatures</li><li class="ia">Automatic skeleton</li><li>Relink bones</li></ul>
-          </figcaption>
-        </figure>
-        <figure class="diapo" aria-roledescription="slide" aria-label="6 / 6">
-          <div class="diapo-img zoom"><img src="screenshots/v2/anim-lecture.jpg" alt="An idle animation playing on a spider" loading="lazy"></div>
-          <figcaption>
-            <span class="lieu">3D viewer</span>
-            <h3>Animation</h3>
-            <p>Pick a clip and a style and watch it play on your rig before you generate. Moves adapt to the body and the species: a horse gallops, a snake slithers, a bird flies. Each batch is saved as a new version you can preview and export.</p>
-            <ul class="puces"><li>Live preview</li><li>Idle</li><li>Walk</li><li>Trot</li><li>Run</li><li>Jump</li><li>Walk back</li><li>Turns</li><li>Eat</li><li>Lie down</li><li>Attack</li><li>Hit</li><li>Death</li><li>Fly</li><li>Swim</li><li>Slither</li><li>Styles</li><li>Species gaits</li><li class="ia">AI realism review</li><li>In place</li><li>Frame by frame</li><li>Import GLB</li><li>FBX export</li></ul>
-          </figcaption>
-        </figure>
-        <div class="carrousel-nav">
-          <button type="button" class="fleche" id="car-prec" aria-label="Previous">&#8249;</button>
-          <div class="points" id="car-points"></div>
-          <button type="button" class="fleche" id="car-suiv" aria-label="Next">&#8250;</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="galerie">
-    <div class="wrap">
-      <h2>Everything about an asset, in one project</h2>
-      <p class="intro" style="margin-bottom:16px">Each character, creature or prop gets its own project, holding all its images, 3D models, rigs and animations.<br>Open it later and pick up exactly where you left off.</p>
-      <ul class="liste-ok" style="margin-bottom:24px">
-        <li>Image, 3D model, rig and animation side by side, with every version of each</li>
-        <li>A progress bar shows which steps are done</li>
-        <li>Filter your library to see only images, 3D models or rigs</li>
-      </ul>
-      <img src="screenshots/v2/projets.jpg" width="1280" height="680" alt="Project gallery with characters, animals and buildings" loading="lazy">
-    </div>
-  </section>
-
-  <section id="versions" class="bandeau">
-    <div class="wrap">
-      <div class="ligne">
-        <div>
-          <h2>Nothing is ever lost</h2>
-          <p class="intro" style="margin-bottom:16px">Every generation and every edit is saved as a new version within the project. The original is never overwritten.</p>
-          <ul class="liste-ok">
-            <li>Go back to any version and continue from there</li>
-            <li>See which image a model came from, and which model a rig came from</li>
-            <li>Nothing is deleted unless you choose to</li>
-          </ul>
-        </div>
-        <figure><img src="screenshots/v2/versions.jpg" width="482" height="162" alt="Seven saved versions of a warrior image, from v0 to v6" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="export">
-    <div class="wrap">
-      <h2>Everything is exportable</h2>
-      <p class="intro" style="margin-bottom:16px">Ready for any game engine or 3D tool.</p>
-      <ul class="liste-ok">
-        <li>Images: PNG, JPG or WebP</li>
-        <li>3D models: GLB, GLTF, FBX, OBJ, STL or PLY, with a ready-made preset for Unreal Engine</li>
-        <li>Rigs: GLB or FBX</li>
-        <li>Animations: FBX</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="marketplace" style="border-top:1px solid var(--border)">
-    <div class="wrap">
-      <div class="ligne" style="margin-top:0">
-        <div>
-          <h2>Marketplace</h2>
-          <p>Publish your images, 3D models, rigs and animations for free or at your price, and browse what other creators made. Each month, five paid items are free to claim and keep; their creators are still paid. Paid sales open soon.</p>
-          <a class="btn" href="https://myfabmesh.com/market">Visit the marketplace</a>
-        </div>
-        <figure style="max-width:460px; justify-self:end"><img src="screenshots/v2/marketplace.jpg" width="1280" height="507" style="height:auto" alt="The marketplace: 3D models, rigs and images published by creators, each with a 3D viewer" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="payments" class="bandeau">
-    <div class="wrap">
-      <h2>Secure payments</h2>
-      <p class="intro" style="margin-bottom:16px">Every payment goes through Stripe: you enter your card on Stripe's secure page, and your card details never reach us.</p>
-      <ul class="liste-ok">
-        <li>Buying credits and marketplace assets</li>
-        <li>Receiving your earnings, in credits or in money</li>
-        <li>No subscription: you pay only for what you choose</li>
-      </ul>
-      <p class="note" style="margin-top:12px">Payments open soon. Until then, you create with your free credits.</p>
-    </div>
-  </section>
-
-  <section id="editions">
-    <div class="wrap">
-      <h2>Two ways to use it</h2>
-      <p class="intro">Pick the one that fits your computer.</p>
-      <div class="editions">
+<body class="m10">
+<header class="top"><div class="wrap"><a class="brand" href="#"><img src="logo-symbole.png" alt="" width="96" height="96">MyFabmesh.com</a><nav><a href="#image">1. Image</a><a href="#modele">2. 3D model</a><a href="#squelette">3. Skeleton</a><a href="#animation">4. Animation</a><a href="#editions">Web or Windows</a><a href="guide/">Guide</a><a href="#faq">FAQ</a></nav><a class="btn primaire" href="https://myfabmesh.com/app/">Open the web app</a></div></header><main><div class="wrap"><section class="hero2"><h1>Turn an idea into an animated 3D model</h1><p>Write what you want. The app draws it, makes it 3D, gives it a skeleton and brings it to life for your game.</p><div class="pres"><video src="img/presentation.webm?v=13" poster="img/presentation.webp?v=11" muted playsinline loop controls preload="metadata" width="1280" height="720" aria-label="The four steps, the tools of each step, the export, then browser or PC"></video></div></section><header class="tete-outils"><h2>All the tools, step by step</h2><p>Pick a step, then click a tool to see what it does.</p></header><div class="recit"><nav class="fil" aria-label="The four steps"><a href="#image" data-e="image"><b>1. Image</b><span>26 tools</span></a><a href="#modele" data-e="modele"><b>2. 3D model</b><span>36 tools</span></a><a href="#squelette" data-e="squelette"><b>3. Skeleton</b><span>7 tools</span></a><a href="#animation" data-e="animation"><b>4. Animation</b><span>4 tools</span></a></nav><aside class="scene" data-e="image"><p class="titre-etape" aria-live="polite">1 _ Generate an image from a prompt</p><div class="barre5"><span>Viewport</span><span>sheep · 30,000 triangles</span></div><div class="cadre"><div class="vue3d" data-glb="modeles/forgeron.glb" data-mode="mesh" data-clip="walk" id="v4"><span class="aide3d">Loading 3D…</span></div><div class="photo"><img src="img/suite.webp" alt="The picture of a blacksmith the model starts from"></div><div class="grand"></div></div><div class="clips" data-pour="v4"></div><div class="fiche" aria-live="polite"></div></aside><div tabindex="0" aria-label="All the tools, step by step"><section class="chap" id="image"><header><span class="num" aria-hidden="true">01</span><div><h2>Image</h2><p>Write a sentence and the app draws the picture. You can also bring your own. Then retouch it with the tools below.</p></div></header><h3>All 26 image tools<span>point at one to preview it, click to keep it on the left</span></h3><div class="pastilles"><a class="pastille" href="guide/#tpose" data-n="T-pose" data-q="Draws the character standing with arms apart." data-w="Tick it for a character you want to animate." data-a="0" data-b="1" data-v="0" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 17 to 33 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/tpose_b.webp" alt="" loading="lazy"></span>T-pose</a><a class="pastille" href="guide/#modify" data-n="Modify" data-q="Rewrites the whole image from a sentence." data-w="To change something without starting over." data-a="1" data-b="1" data-v="0" data-t="&lt;i class=&quot;t pc&quot;&gt;RTX 5080 36 to 56 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/modify_a.webp" alt="" loading="lazy"><img src="gimg/modify_b.webp" alt="" loading="lazy" class="ap"></span>Modify</a><a class="pastille" href="guide/#autoinpaint" data-n="Auto Inpaint" data-q="Describe a zone in words: only that zone is found and repainted." data-w="To fix one spot without drawing it by hand." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Auto Inpaint</span></span>Auto Inpaint</a><a class="pastille" href="guide/#mask" data-n="Draw Mask" data-q="Paint a zone by hand, then have just that zone repainted." data-w="When you want to choose the exact area." data-a="1" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/mask_a.webp" alt="" loading="lazy"><img src="gimg/mask_b.webp" alt="" loading="lazy" class="ap"></span>Draw Mask</a><a class="pastille" href="guide/#removebg" data-n="Remove BG" data-q="Cuts the subject out and makes the background transparent." data-w="Before the 3D step, if the picture has scenery." data-a="1" data-b="1" data-v="0" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 3 to 4 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/removebg_a.webp" alt="" loading="lazy"><img src="gimg/removebg_b.webp" alt="" loading="lazy" class="ap"></span>Remove BG</a><a class="pastille" href="guide/#clean3d" data-n="Clean up" data-q="Removes the ground and background and repairs broken shapes, keeping the view and proportions." data-w="To prepare a photo for 3D." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Clean up</span></span>Clean up</a><a class="pastille" href="guide/#resolution" data-n="Resolution" data-q="Enlarges the image and recovers detail." data-w="For a picture that is too small or soft." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Resolution</span></span>Resolution</a><a class="pastille" href="guide/#style" data-n="Style" data-q="Repaints the image in a chosen style, keeping the subject." data-w="To try several looks." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Style</span></span>Style</a><a class="pastille" href="guide/#facefix" data-n="Face Fix" data-q="Finds the face and repaints it sharper." data-w="On a portrait or a character with a soft face." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Face Fix</span></span>Face Fix</a><a class="pastille" href="guide/#outfit" data-n="Outfits" data-q="Extracts each piece of clothing on a transparent background." data-w="To reuse an outfit on its own." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Outfits</span></span>Outfits</a><a class="pastille" href="guide/#symauto" data-n="Sym. Auto" data-q="Mirrors the left half onto the right half." data-w="For a front view that should be symmetrical." data-a="1" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/symauto_a.webp" alt="" loading="lazy"><img src="gimg/symauto_b.webp" alt="" loading="lazy" class="ap"></span>Sym. Auto</a><a class="pastille" href="guide/#symmetrize" data-n="Symmetrize" data-q="Mirrors one half onto the other, with an axis you place." data-w="When the subject is not centred." data-a="1" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/symmetrize_a.webp" alt="" loading="lazy"><img src="gimg/symmetrize_b.webp" alt="" loading="lazy" class="ap"></span>Symmetrize</a><a class="pastille" href="guide/#multiview" data-n="Multi-Views" data-q="Creates 2 or 6 views of the object from the picture." data-w="To see what the object could look like from behind or the side." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Multi-Views</span></span>Multi-Views</a><a class="pastille" href="guide/#buildstages" data-n="Construction stages" data-q="Draws the stages of a building site, from scaffolding to the finished building." data-w="For a building or strategy game." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Construction stages</span></span>Construction stages</a><a class="pastille" href="guide/#variant" data-n="Variant" data-q="Creates other versions of the image, close or far from it." data-w="To compare several ideas." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Variant</span></span>Variant</a><a class="pastille" href="guide/#recolor" data-n="Recolor" data-q="Finds a part and changes its colour, keeping its shape, for example a red cape." data-w="To change one colour without redoing everything." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Recolor</span></span>Recolor</a><a class="pastille" href="guide/#age" data-n="Age" data-q="Makes the subject younger or older." data-w="To make versions of the same character." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Age</span></span>Age</a><a class="pastille" href="guide/#clone" data-n="Clone Stamp" data-q="Copies one area onto another with a brush." data-w="To hide a small flaw." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/clone_a.webp" alt="" loading="lazy"><img src="gimg/clone_b.webp" alt="" loading="lazy" class="ap"></span>Clone Stamp</a><a class="pastille" href="guide/#crop" data-n="Crop" data-q="Trims the edges of the image." data-w="To centre the subject." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/crop_a.webp" alt="" loading="lazy"><img src="gimg/crop_b.webp" alt="" loading="lazy" class="ap"></span>Crop</a><a class="pastille" href="guide/#select" data-n="Cut/Paste" data-q="Cuts or copies a rectangular zone and moves it." data-w="To move an element." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/select_a.webp" alt="" loading="lazy"><img src="gimg/select_b.webp" alt="" loading="lazy" class="ap"></span>Cut/Paste</a><a class="pastille" href="guide/#extend" data-n="Extend" data-q="Adds a 15% margin around the image." data-w="When the subject touches the edge." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/extend_a.webp" alt="" loading="lazy"><img src="gimg/extend_b.webp" alt="" loading="lazy" class="ap"></span>Extend</a><a class="pastille" href="guide/#brightness" data-n="Brightness" data-q="Adjusts brightness, contrast, saturation and sharpness." data-w="For a picture that is too dark or dull." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/brightness_a.webp" alt="" loading="lazy"><img src="gimg/brightness_b.webp" alt="" loading="lazy" class="ap"></span>Brightness</a><a class="pastille" href="guide/#picker" data-n="Color Pick" data-q="Picks a colour from the image." data-w="To paint with a colour already in the picture." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/picker_b.webp" alt="" loading="lazy"></span>Color Pick</a><a class="pastille" href="guide/#blur" data-n="Blur Brush" data-q="Blurs or sharpens one spot with a brush." data-w="To soften an edge." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/blur_a.webp" alt="" loading="lazy"><img src="gimg/blur_b.webp" alt="" loading="lazy" class="ap"></span>Blur Brush</a><a class="pastille" href="guide/#paint" data-n="Paint" data-q="Paints directly on the image." data-w="For a small correction by hand." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/paint_a.webp" alt="" loading="lazy"><img src="gimg/paint_b.webp" alt="" loading="lazy" class="ap"></span>Paint</a><a class="pastille" href="guide/#exportimg" data-n="Export image" data-q="Saves the image to your computer." data-w="" data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/exportimg_b.webp" alt="" loading="lazy"></span>Export image</a></div></section><section class="chap" id="modele"><header><span class="num" aria-hidden="true">02</span><div><h2>3D model</h2><p>One click, and the picture becomes a real 3D model with its colours. Then repair it, repaint it or reshape it.</p></div></header><h3>All 36 3D model tools<span>point at one to preview it, click to keep it on the left</span></h3><div class="pastilles"><a class="pastille" href="guide/#rectify" data-n="Rectify" data-q="Redraws the object in a better view before the 3D step." data-w="When the object is seen at an awkward angle." data-a="0" data-b="0" data-v="0" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 33 to 46 s&lt;/i&gt;"><span class="vue" style="--i:0"><span class="vide">Rectify</span></span>Rectify</a><a class="pastille" href="guide/#sharptex" data-n="Sharp texture" data-q="Redraws close-up views of the model and puts the detail back on its texture. Two ways to use it: a box to tick while generating, or the Sharpen texture tool on an existing model." data-w="For a model seen up close, or when the texture looks soft." data-a="1" data-b="1" data-v="0" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 2.6 min to 3.5 min&lt;/i&gt;&lt;i class=&quot;t pc&quot;&gt;RTX 5080 3.6 min to 4.4 min&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/sharptex_a.webp" alt="" loading="lazy"><img src="gimg/sharptex_b.webp" alt="" loading="lazy" class="ap"></span>Sharp texture</a><a class="pastille" href="guide/#faithface" data-n="Faithful face" data-q="Brings the model&#x27;s face closer to the one in the picture." data-w="Human character seen from the front." data-a="1" data-b="1" data-v="0" data-t="&lt;i class=&quot;t pc&quot;&gt;RTX 5080 20 to 45 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/faithface_a.webp" alt="" loading="lazy"><img src="gimg/faithface_b.webp" alt="" loading="lazy" class="ap"></span>Faithful face</a><a class="pastille" href="guide/#cleanfur" data-n="Clean fur" data-q="Smooths sculpted tufts of fur, then puts the colour back." data-w="Furry animals whose coat comes out spiky." data-a="1" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/cleanfur_a.webp" alt="" loading="lazy"><img src="gimg/cleanfur_b.webp" alt="" loading="lazy" class="ap"></span>Clean fur</a><a class="pastille" href="guide/#retexall" data-n="Re-texture all" data-q="Repaints the whole texture of the model." data-w="When the shape is right but the colours are not." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Re-texture all</span></span>Re-texture all</a><a class="pastille" href="guide/#rebake" data-n="Re-bake from photo (HD)" data-q="Puts the source photo back on the whole model, at a chosen size." data-w="To recover the detail of the picture." data-a="0" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/rebake_b.webp" alt="" loading="lazy"></span>Re-bake from photo (HD)</a><a class="pastille" href="guide/#texvar" data-n="Texture variants" data-q="Creates other looks without touching the shape." data-w="To make versions of an object." data-a="0" data-b="0" data-v="0" data-t="&lt;i class=&quot;t pc&quot;&gt;RTX 5080 77 s&lt;/i&gt;"><span class="vue" style="--i:0"><span class="vide">Texture variants</span></span>Texture variants</a><a class="pastille" href="guide/#regiontex" data-n="Re-texture a region" data-q="Paint a zone on the model and describe its new look." data-w="To change one part only." data-a="0" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/regiontex_b.webp" alt="" loading="lazy"></span>Re-texture a region</a><a class="pastille" href="guide/#newoutfit" data-n="New outfit" data-q="Dresses the character differently: same face, same pose, a new model." data-w="To make several roles from one character." data-a="1" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/newoutfit_a.webp" alt="" loading="lazy"><img src="gimg/newoutfit_b.webp" alt="" loading="lazy" class="ap"><em>Next version</em></span>New outfit</a><a class="pastille" href="guide/#reshape" data-n="Reshape a region" data-q="Rebuilds one part of the model from a sentence, for example the head." data-w="When only one part is wrong." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Reshape a region</span></span>Reshape a region</a><a class="pastille" href="guide/#reshapedraw" data-n="Reshape (draw)" data-q="The same, by painting the zone straight on the model." data-w="When the zone is hard to name." data-a="0" data-b="0" data-v="0" data-t=""><span class="vue" style="--i:0"><span class="vide">Reshape (draw)</span></span>Reshape (draw)</a><a class="pastille" href="guide/#instruct" data-n="Modify with instructions" data-q="Changes the whole model with a sentence, for example “make the hull longer”." data-w="For an overall change." data-a="0" data-b="1" data-v="0" data-t=""><span class="vue" style="--i:0"><img src="gimg/instruct_b.webp" alt="" loading="lazy"></span>Modify with instructions</a><a class="pastille" href="guide/#smooth" data-n="Smooth" data-q="Softens the surface." data-w="When facets are visible." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t pc&quot;&gt;RTX 5080 1 to 10 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/smooth_a.webp" alt="" loading="lazy"><img src="gimg/smooth_b.webp" alt="" loading="lazy" class="ap"></span>Smooth</a><a class="pastille" href="guide/#decimate" data-n="Triangle count" data-q="Reduces the number of triangles." data-w="To make a model lighter for a game." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t pc&quot;&gt;RTX 5080 6 to 62 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/decimate_a.webp" alt="" loading="lazy"><img src="gimg/decimate_b.webp" alt="" loading="lazy" class="ap"></span>Triangle count</a><a class="pastille" href="guide/#subdivide" data-n="Subdivide" data-q="Splits each triangle into several." data-w="Before sculpting." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 5 s&lt;/i&gt;&lt;i class=&quot;t pc&quot;&gt;RTX 5080 2 to 3 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/subdivide_a.webp" alt="" loading="lazy"><img src="gimg/subdivide_b.webp" alt="" loading="lazy" class="ap"></span>Subdivide</a><a class="pastille" href="guide/#normals" data-n="Fix Normals" data-q="Turns the faces the right way." data-w="When a surface looks black or see-through." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 10 to 64 s&lt;/i&gt;&lt;i class=&quot;t pc&quot;&gt;RTX 5080 1 to 2 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/normals_a.webp" alt="" loading="lazy"><img src="gimg/normals_b.webp" alt="" loading="lazy" class="ap"></span>Fix Normals</a><a class="pastille" href="guide/#fillholes" data-n="Fill Holes" data-q="Closes the holes in the surface." data-w="Before 3D printing, or when a hole shows." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 39 to 81 s&lt;/i&gt;&lt;i class=&quot;t pc&quot;&gt;RTX 5080 13 to 21 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/fillholes_a.webp" alt="" loading="lazy"><img src="gimg/fillholes_b.webp" alt="" loading="lazy" class="ap"></span>Fill Holes</a><a class="pastille" href="guide/#watertight" data-n="Watertight" data-q="Rebuilds a closed shell that fuses all the parts." data-w="For 3D printing." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 12 to 18 s&lt;/i&gt;&lt;i class=&quot;t pc&quot;&gt;RTX 5080 2 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/watertight_a.webp" alt="" loading="lazy"><img src="gimg/watertight_b.webp" alt="" loading="lazy" class="ap"></span>Watertight</a><a class="pastille" href="guide/#pivot" data-n="Set Pivot" data-q="Moves the point the model turns around." data-w="Before importing into a game engine." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t pc&quot;&gt;RTX 5080 1 to 2 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/pivot_a.webp" alt="" loading="lazy"><img src="gimg/pivot_b.webp" alt="" loading="lazy" class="ap"></span>Set Pivot</a><a class="pastille" href="guide/#segment" data-n="Segment parts" data-q="Splits the model into parts: head, arms, wheel, cabin…" data-w="To colour, move or name a part." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 2.6 min to 3.3 min&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/segment_a.webp" alt="" loading="lazy"><img src="gimg/segment_b.webp" alt="" loading="lazy" class="ap"></span>Segment parts</a><a class="pastille" href="guide/#name" data-n="Name the zones" data-q="Gives each part a name." data-w="After splitting the parts." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/name_b.webp" alt="" loading="lazy"></span>Name the zones</a><a class="pastille" href="guide/#explode" data-n="Explode / destroy" data-q="Breaks the model into pieces you can move apart." data-w="For destruction in a game." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/explode_a.webp" alt="" loading="lazy"><img src="gimg/explode_b.webp" alt="" loading="lazy" class="ap"></span>Explode / destroy</a><a class="pastille" href="guide/#stages3d" data-n="3D construction stages" data-q="Builds the 3D models of each construction stage." data-w="For a building that goes up in a game." data-a="0" data-b="0" data-v="0" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 22 s to 1.7 min&lt;/i&gt;"><span class="vue" style="--i:0"><span class="vide">3D construction stages</span></span>3D construction stages</a><a class="pastille" href="guide/#sculpt" data-n="Sculpt" data-q="Reshapes the surface by hand with a brush." data-w="For a small shape correction." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/sculpt_a.webp" alt="" loading="lazy"><img src="gimg/sculpt_b.webp" alt="" loading="lazy" class="ap"></span>Sculpt</a><a class="pastille" href="guide/#paintmesh" data-n="Paint Mesh" data-q="Paints on the model&#x27;s texture, with an optional glow layer." data-w="To fix a colour or add a glow." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/paintmesh_a.webp" alt="" loading="lazy"><img src="gimg/paintmesh_b.webp" alt="" loading="lazy" class="ap"></span>Paint Mesh</a><a class="pastille" href="guide/#paintvert" data-n="Paint (vertices)" data-q="Puts colours on the model&#x27;s points, even with no texture." data-w="For a model without a texture." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/paintvert_a.webp" alt="" loading="lazy"><img src="gimg/paintvert_b.webp" alt="" loading="lazy" class="ap"></span>Paint (vertices)</a><a class="pastille" href="guide/#selectface" data-n="Select" data-q="Selects faces to isolate, hide or work on them." data-w="" data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/selectface_a.webp" alt="" loading="lazy"><img src="gimg/selectface_b.webp" alt="" loading="lazy" class="ap"></span>Select</a><a class="pastille" href="guide/#clone3d" data-n="Clone stamp (3D)" data-q="Copies one area of the texture onto another, on the model." data-w="To hide a texture flaw." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/clone3d_a.webp" alt="" loading="lazy"><img src="gimg/clone3d_b.webp" alt="" loading="lazy" class="ap"></span>Clone stamp (3D)</a><a class="pastille" href="guide/#resize" data-n="Resize / dimension" data-q="Changes size, dimensions or orientation, with on-screen rulers." data-w="To give an object its real size." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/resize_b.webp" alt="" loading="lazy"></span>Resize / dimension</a><a class="pastille" href="guide/#sym3d" data-n="Symmetrize (3D)" data-q="Mirrors one side of the model onto the other." data-w="When only one side is right." data-a="0" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 14 to 17 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/sym3d_b.webp" alt="" loading="lazy"></span>Symmetrize (3D)</a><a class="pastille" href="guide/#cage" data-n="Deform (cage)" data-q="Bends, leans or straightens the model by pulling the points of a cage." data-w="For a model that is slightly crooked." data-a="1" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 10 to 16 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/cage_a.webp" alt="" loading="lazy"><img src="gimg/cage_b.webp" alt="" loading="lazy" class="ap"></span>Deform (cage)</a><a class="pastille" href="guide/#decals" data-n="Decals" data-q="Sticks images on the model: logos, patches, labels." data-w="" data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/decals_a.webp" alt="" loading="lazy"><img src="gimg/decals_b.webp" alt="" loading="lazy" class="ap"></span>Decals</a><a class="pastille" href="guide/#material" data-n="Material adjust" data-q="Adjusts brightness, colour, metal and roughness." data-w="When the model is too shiny or too dull." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/material_a.webp" alt="" loading="lazy"><img src="gimg/material_b.webp" alt="" loading="lazy" class="ap"></span>Material adjust</a><a class="pastille" href="guide/#recolor3d" data-n="Recolor (3D)" data-q="Changes the colour of the whole model or a painted zone, keeping its shading." data-w="" data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/recolor3d_a.webp" alt="" loading="lazy"><img src="gimg/recolor3d_b.webp" alt="" loading="lazy" class="ap"></span>Recolor (3D)</a><a class="pastille" href="guide/#lod" data-n="LOD &amp; collision" data-q="Creates lighter versions and a simple collision shape, in a ZIP." data-w="For a game engine." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/lod_b.webp" alt="" loading="lazy"></span>LOD &amp; collision</a><a class="pastille" href="guide/#exportmesh" data-n="Export" data-q="Saves the model as GLB, GLTF, OBJ, FBX, STL or PLY." data-w="To open it in another program or print it." data-a="0" data-b="1" data-v="1" data-t="&lt;i class=&quot;t cl&quot;&gt;Cloud 22 to 38 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/exportmesh_b.webp" alt="" loading="lazy"></span>Export</a></div></section><section class="chap" id="squelette"><header><span class="num" aria-hidden="true">03</span><div><h2>Skeleton</h2><p>To move, a model needs bones. The app places them by itself, for people, animals, insects and creatures.</p></div></header><h3>All 7 skeleton tools<span>point at one to preview it, click to keep it on the left</span></h3><div class="pastilles"><a class="pastille" href="guide/#points" data-n="Skeleton points" data-q="Move the points the skeleton must reach: feet, jaw, ears, tail." data-w="When a limb has no bone to its tip." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/points_b.webp" alt="" loading="lazy"></span>Skeleton points</a><a class="pastille" href="guide/#reskin" data-n="Re-skin only" data-q="Redoes only the link between surface and bones." data-w="When the skeleton is right but the surface follows badly." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/reskin_b.webp" alt="" loading="lazy"></span>Re-skin only</a><a class="pastille" href="guide/#weights" data-n="Skin weights" data-q="Shows what each bone moves, and lets you repaint it." data-w="To fix a part that moves with the wrong bone." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/weights_a.webp" alt="" loading="lazy"><img src="gimg/weights_b.webp" alt="" loading="lazy" class="ap"></span>Skin weights</a><a class="pastille" href="guide/#sockets" data-n="Sockets" data-q="Adds attach points on bones: weapon, helmet, effects." data-w="To equip a character in a game." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/sockets_b.webp" alt="" loading="lazy"></span>Sockets</a><a class="pastille" href="guide/#deform" data-n="Deformation test" data-q="Bends every bone to find places that deform badly." data-w="After generating the rig." data-a="1" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/deform_a.webp" alt="" loading="lazy"><img src="gimg/deform_b.webp" alt="" loading="lazy" class="ap"></span>Deformation test</a><a class="pastille" href="guide/#rigtest" data-n="Test animation" data-q="Plays a motion to check the rig." data-w="" data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/rigtest_b.webp" alt="" loading="lazy"></span>Test animation</a><a class="pastille" href="guide/#unreal" data-n="Export to Unreal" data-q="Saves the rig in a layout Unreal Engine understands." data-w="" data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/unreal_b.webp" alt="" loading="lazy"></span>Export to Unreal</a></div></section><section class="chap" id="animation"><header><span class="num" aria-hidden="true">04</span><div><h2>Animation</h2><p>Walk, run, attack and more, made for the skeleton. Then export it to your game.</p></div></header><h3>All 4 animation tools<span>point at one to preview it, click to keep it on the left</span></h3><div class="pastilles"><a class="pastille" href="guide/#animedit" data-n="Animation editor" data-q="Poses bones by hand on a timeline." data-w="To fix a gesture." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/animedit_b.webp" alt="" loading="lazy"></span>Animation editor</a><a class="pastille" href="guide/#animimport" data-n="Import GLB" data-q="Adds an animated GLB as a new version." data-w="" data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/animimport_b.webp" alt="" loading="lazy"></span>Import GLB</a><a class="pastille" href="guide/#animfbx" data-n="Export FBX" data-q="Saves the animation as FBX for game engines and 3D software." data-w="The normal way to export an animation, along with GLB." data-a="0" data-b="1" data-v="1" data-t=""><span class="vue" style="--i:0"><img src="gimg/animfbx_b.webp" alt="" loading="lazy"></span>Export FBX</a><a class="pastille" href="guide/#vat" data-n="Export VAT" data-q="Stores the motions in images instead of a skeleton." data-w="Games that show many characters at once." data-a="0" data-b="1" data-v="1" data-t="&lt;i class=&quot;t pc&quot;&gt;RTX 5080 2 to 4 s&lt;/i&gt;"><span class="vue" style="--i:0"><img src="gimg/vat_b.webp" alt="" loading="lazy"><em>Next version</em></span>Export VAT</a></div></section></div></div><style>.garder .sol{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:700px){.garder .sol{grid-template-columns:1fr!important}}</style><section id="solution" class="garder"><h2>Keep it, use it, sell it</h2><div class="sol"><article><h3>Export everywhere</h3><p>Images in PNG, JPG or WebP. Models in GLB, GLTF, FBX, OBJ, STL or PLY, with a preset for Unreal Engine.</p></article><article><h3>Nothing is ever lost</h3><p>Each asset has its own project. Every edit is saved as a new version, and the original is never overwritten.</p></article><article><h3>Use it in what you sell</h3><p>What you create is yours: we claim no rights on it. Put your images, 3D models and skeletons in the games, films and products you sell.</p><a class="btn" href="https://myfabmesh.com/legal/licenses">Read the licences</a></article><article><h3>Marketplace</h3><p>Sell your models at your own price, or share them for free. You choose the licence that goes with each one. Paid sales open soon.</p><a class="btn" href="https://myfabmesh.com/market">Visit the marketplace</a></article></div></section><section id="editions"><h2>Two ways to use it</h2><p class="intro">Same tools, same projects. Pick the one that fits your computer.</p><div class="editions">
         <article class="edition">
           <span class="etiquette">Web app</span>
           <h3>In your browser</h3>
@@ -472,7 +192,7 @@
             <li>No graphics card needed</li>
             <li>The price of every action is shown before you click</li>
           </ul>
-          <a class="btn primaire" href="https://myfabmesh.com/">Open the web app</a>
+          <a class="btn primaire" href="https://myfabmesh.com/app/">Open the web app</a>
         </article>
         <article class="edition">
           <span class="etiquette">Windows app</span>
@@ -486,201 +206,125 @@
             <li>Chat with it from Claude Code or Claude Desktop: describe what you want, Claude drives the app for you</li>
           </ul>
           <p class="note">Not sure your PC is powerful enough? <a href="check.html">Check it in 5 seconds</a>.</p>
-          <a class="btn" id="btn-desktop" href="https://myfabmesh.com/">Try the web app meanwhile</a>
+          <a class="btn" id="btn-desktop" href="https://myfabmesh.com/app/">Try the web app meanwhile</a>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="faq" class="faq bandeau">
-    <div class="wrap">
-      <h2>FAQ</h2>
-      <details>
+    <p class="note" id="payments" style="margin-top:18px">Every payment goes through Stripe, on its secure page: your card details never reach us. No subscription. Payments open soon; until then, you create with your free credits.</p></section><section id="faq"><h2>FAQ</h2><details>
         <summary>Web app or Windows app?</summary>
         <p>With an NVIDIA RTX 30, 40 or 50 series card of 12 GB or more, the Windows app (coming soon) will be the best choice: generations are unlimited on your card. On any other PC, both work with credits. On a Mac, use the web app. Until the Windows app is out, use the web app.</p>
       </details>
-      <details>
+<details>
         <summary>Can I use the Windows app from Claude Code?</summary>
         <p>Yes. In Settings, Assistant, copy the local access key into Claude Code, or connect Claude Desktop in one click. Then just ask, for example “make ten medieval houses and rig the two soldiers”: Claude runs the images, 3D models and rigs in the app for you.</p>
       </details>
-      <details>
+<details>
         <summary>How much does a model cost on the web app?</summary>
         <p>Each action has its price in credits, shown on the button before you click. The current prices of images, 3D models, rigs and animations are listed on the <a href="https://myfabmesh.com/buy">pricing page</a>.</p>
       </details>
-      <details>
+<details>
         <summary>Can I use what I create in my games?</summary>
         <p>Yes. Your images, 3D models and rigs can be used in your own projects, including commercial ones.</p>
       </details>
-      <details>
+<details>
         <summary>Which formats can I export?</summary>
         <p>Images: PNG, JPG, WebP. 3D models: GLB, GLTF, FBX, OBJ, STL, PLY. Rigs: GLB, FBX. Animations: FBX. The Unreal preset sets the scale and axes for you.</p>
       </details>
-      <details>
+<details>
         <summary>What happens to my data?</summary>
         <p>Your account and projects are stored in the European Union (Frankfurt). Working files and error logs are deleted after 30 days. Delete your account at any time: everything is erased within 30 days. Details in the <a href="privacy.html">privacy policy</a>.</p>
       </details>
-      <details>
+<details>
         <summary>Is it safe for young users?</summary>
         <p>A content filter is on by default: it blocks inappropriate requests and checks every image. Only an adult can turn it off, with a PIN code. Every creation has a Report button.</p>
       </details>
-      <details>
+<details>
         <summary>Does it work with AMD or Intel graphics?</summary>
         <p>Yes, in cloud mode: the AI runs on our servers and you pay with credits. The same applies to NVIDIA cards under 12 GB and to NVIDIA cards older than the RTX 30 series (RTX 20 and GTX), which the local 3D engine does not support.</p>
-      </details>
-    </div>
-  </section>
-</main>
-
-<aside id="essayer" class="cache" aria-label="Try MyFabmesh">
-  <button type="button" class="fermer" aria-label="Close">×</button>
-  <p class="titre" style="display:flex;align-items:center;gap:8px"><img src="logo-symbole.png" alt="" width="96" height="96" style="width:26px;height:26px;border-radius:6px;flex:none">Try MyFabmesh</p>
-  <div class="choix">
-    <a class="btn primaire" href="https://myfabmesh.com/">Web app</a>
-  </div>
-</aside>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 MyFabmesh.AI</span>
-    <nav>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="https://github.com/myfabmesh/MyFabmesh">GitHub</a>
-    </nav>
-  </div>
-</footer>
-
-<div id="info-outil" role="tooltip"><img alt="" src="screenshots/v2/etape1-image.jpg"><div class="texte"><span class="cat"></span><span class="nom"></span><span class="desc"></span></div></div>
-<script>
-// Infobulle des outils : categorie (3D, AI...) puis description, au survol,
-// au focus clavier et au toucher.
+      </details></section></div></main><footer><div class="wrap"><span>© 2026 MyFabmesh.com</span><nav><a href="guide/">Guide</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://github.com/myfabmesh/MyFabmesh">GitHub</a></nav></div></footer><script>
+// COMPARATEUR (28/12) : la ligne glisse toute seule, image par image de l'ecran, jusqu'a ce qu'on la prenne ; elle repart 2 s apres.
+window.balayer = function (c) { var r = c.querySelector('input'), pris = 0, t0 = performance.now(), vu = true; if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  function prend() { pris = performance.now() + 2000; } ['pointermove', 'pointerdown', 'focusin'].forEach(function (n) { c.addEventListener(n, prend); }); r.addEventListener('input', prend);
+  var io = new IntersectionObserver(function (e) { vu = e[e.length - 1].isIntersecting; }); io.observe(c); r.step = 'any'; var x = +r.value;
+  (function pas(t) { if (!c.isConnected && t - t0 > 1000) { io.disconnect(); return; } if (vu && t > pris) { var but = 50 + 40 * Math.sin((t - t0) / 1000 * Math.PI * 2 / 7); x = +r.value; x += (but - x) * .08; r.value = x; c.style.setProperty('--x', x.toFixed(2) + '%'); } requestAnimationFrame(pas); })(performance.now()); };
+document.querySelectorAll('.compare').forEach(function (c) { balayer(c); var r = c.querySelector('input'); function pose() { c.style.setProperty('--x', r.value + '%'); } r.addEventListener('input', pose);
+  function va(v) { var b = c.getBoundingClientRect(); r.value = 100 * (v.clientX - b.left) / b.width; pose(); } c.addEventListener('pointermove', function (v) { if (v.pointerType === 'mouse' || v.buttons) va(v); }); c.addEventListener('pointerdown', va); });
+var loupe = document.createElement('dialog'); loupe.className = 'loupe'; document.body.appendChild(loupe); loupe.addEventListener('click', function (v) { if (v.target === loupe) loupe.close(); });
+document.addEventListener('click', function (v) { var p = v.target.closest('a.outil, a.pastille'); if (!p || !loupe.showModal) return; v.preventDefault(); var id = p.getAttribute('href').split('#')[1], a = +p.dataset.a, b = +p.dataset.b, sc;
+  if (+p.dataset.v) sc = '<span class="vue"><img src="gimg/' + id + '_v.webp" alt=""></span>'; else if (a && b) sc = '<div class="compare"><img src="gimg/' + id + '_b.webp" alt=""><img src="gimg/' + id + '_a.webp" alt="" class="avant" draggable="false"><i></i><u>Before</u><u>After</u><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Compare before and after"></div>';
+  else if (a || b) sc = '<span class="vue"><img src="gimg/' + id + '_' + (b ? 'b' : 'a') + '.webp" alt=""></span>'; else sc = '<span class="vue"><span class="vide">Picture coming</span></span>';
+  loupe.innerHTML = '<button class="x" aria-label="Close">×</button><div class="in"><div class="sc">' + sc + '</div><div><h2>' + p.dataset.n + '</h2><p>' + p.dataset.q + '</p><p class="quand">' + p.dataset.w + '</p>' + p.dataset.t + '<br><a class="btn" href="guide/#' + id + '">Read more in the guide</a></div></div>';
+  loupe.querySelector('.x').onclick = function () { loupe.close(); }; var c = loupe.querySelector('.compare'); if (c) { balayer(c); var r = c.querySelector('input'), pose = function () { c.style.setProperty('--x', r.value + '%'); }; r.oninput = pose; c.onpointermove = function (e) { if (e.pointerType === 'mouse' || e.buttons) { var q = c.getBoundingClientRect(); r.value = 100 * (e.clientX - q.left) / q.width; pose(); } }; }
+  loupe.showModal(); });
+window.brancherClips = function (c) { var v = c.previousElementSibling, h = v && v.classList.contains('vue3d') ? v : document.getElementById(c.dataset.pour); function faire() { c.innerHTML = ''; (h.clips || []).forEach(function (n) { var b = document.createElement('button'); b.textContent = n; b.className = n === h.dataset.clip ? 'on' : '';
+  b.onclick = function () { h.dataset.clip = n; h.regler('anim', n); c.querySelectorAll('button').forEach(function (x) { x.className = x === b ? 'on' : ''; }); }; c.appendChild(b); }); } if (h.clips) faire(); h.addEventListener('pret3d', faire); }; document.querySelectorAll('.clips').forEach(window.brancherClips);
+</script><script>
+var sc = document.querySelector('.scene'), v = document.getElementById('v4'), MODE = { image: 'mesh', modele: 'mesh', squelette: 'rig', animation: 'anim' };
+function etape(id) { if (sc.dataset.e === id) return; sc.dataset.e = id; document.querySelectorAll('.fil a, .ruban a[data-e]').forEach(function (a) { a.className = a.dataset.e === id ? 'on' : ''; }); if (v.regler) v.regler(MODE[id], v.dataset.clip); else v.dataset.mode = MODE[id]; }
+v.addEventListener('pret3d', function () { v.regler(MODE[sc.dataset.e], v.dataset.clip); }); document.querySelector('.fil a').className = 'on';
+new (matchMedia('(min-width:901px)').matches ? function () { this.observe = function () {}; } : IntersectionObserver)(function (L) { L.forEach(function (x) { if (x.isIntersecting) etape(x.target.id); }); }, { rootMargin: '-45% 0px -50% 0px' }).observe(document.getElementById('image'));
+document.querySelectorAll('.chap').forEach(function (c) { new (matchMedia('(min-width:901px)').matches ? function () { this.observe = function () {}; } : IntersectionObserver)(function (L) { if (L[0].isIntersecting) etape(c.id); }, { rootMargin: '-45% 0px -50% 0px' }).observe(c); });
+var grand = sc.querySelector('.grand'), fiche = sc.querySelector('.fiche'), large = matchMedia('(min-width:901px)'), vu = null, epingle = null;   // epingle : outil CLIQUE, il reste affiche ; le survol ne le remplace plus
+function ferme() { if (sc.classList.contains('direct') && v.regler) v.regler(MODE[sc.dataset.e], v.dataset.clip); sc.classList.remove('outil', 'direct'); grand.innerHTML = ''; if (vu) vu.classList.remove('vu'); if (epingle) epingle.classList.remove('fixe'); vu = null; epingle = null; }
+function grandit(p) { if (vu === p) return; if (vu) vu.classList.remove('vu'); vu = p; p.classList.add('vu'); var id = p.getAttribute('href').split('#')[1], a = +p.dataset.a, b = +p.dataset.b;
+  var direct = {}[id];   // le vrai modele 3D, plus fluide qu'un film
+  sc.classList.toggle('direct', !!direct); if (direct) { grand.innerHTML = ''; if (v.regler) v.regler(direct[0], direct[1]); }
+  else if (+p.dataset.v) grand.innerHTML = '<span class="vue"><img src="gimg/' + id + '_v.webp" alt=""></span>';   // petit film du geste
+  else if (a && b) { grand.innerHTML = '<div class="compare"><img src="gimg/' + id + '_b.webp" alt=""><img src="gimg/' + id + '_a.webp" alt="" class="avant" draggable="false"><i></i><u>Before</u><u>After</u><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Compare before and after"></div>';
+    balayer(grand.firstChild); var c = grand.firstChild, r = c.querySelector('input'), pose = function () { c.style.setProperty('--x', r.value + '%'); }; r.oninput = pose; c.onpointermove = function (e) { if (e.pointerType === 'mouse' || e.buttons) { var q = c.getBoundingClientRect(); r.value = 100 * (e.clientX - q.left) / q.width; pose(); } }; }
+  else grand.innerHTML = a || b ? '<span class="vue"><img src="gimg/' + id + '_' + (b ? 'b' : 'a') + '.webp" alt=""></span>' : '<span class="vue"><span class="vide">' + p.dataset.n + '<br>picture coming</span></span>';
+  fiche.innerHTML = '<h3>' + p.dataset.n + '</h3><p>' + p.dataset.q + '</p><p class="quand">' + p.dataset.w + '</p>' + p.dataset.t + '<br><button class="btn primaire" type="button">Back to the model</button><a class="btn" href="guide/#' + id + '">Read more in the guide</a>';
+  fiche.querySelector('button').onclick = function () { ferme(); var c = document.querySelector('.recit>div'); if (c) c.dispatchEvent(new Event('scroll')); }; sc.classList.add('outil'); }
+document.querySelectorAll('.pastille').forEach(function (p) { p.addEventListener('pointerenter', function (e) { if (large.matches && e.pointerType === 'mouse' && !epingle && (p.dataset.a === '1' || p.dataset.b === '1' || p.dataset.v === '1')) grandit(p); }); p.addEventListener('focus', function () { if (large.matches && !epingle) grandit(p); });
+  p.addEventListener('click', function (e) { if (large.matches) { e.preventDefault(); e.stopPropagation(); if (epingle) epingle.classList.remove('fixe'); epingle = null; etape(p.closest('.chap').id); epingle = p; p.classList.add('fixe'); grandit(p); } }); });
+document.querySelectorAll('.fil a, .ruban a[data-e]').forEach(function (a) { a.addEventListener('click', function () { ferme(); }); });
+var avant = etape; etape = function (id) { if (epingle) return; if (sc.dataset.e !== id) ferme(); avant(id); };
+</script><script>
+// Titre au-dessus de la scene, et schema facon tutoriel : ses ronds s'allument l'un apres l'autre quand on le regarde (28/12).
+(function () { var O = ['image', 'modele', 'squelette', 'animation'], TITRES = {"image": "Generate an image from a prompt", "modele": "Turn the picture into a 3D model", "squelette": "Give the model a skeleton", "animation": "Make it move"}, plan = document.querySelector('.plan'), vu = false, k = 0;
+  function titre() { var i = Math.max(0, O.indexOf(document.querySelector('.scene').dataset.e)), t = (i + 1) + ' _ ' + TITRES[O[i]], h = document.querySelector('.titre-etape'); if (h.textContent !== t) h.textContent = t; }
+  new MutationObserver(titre).observe(document.querySelector('.scene'), { attributes: true, attributeFilter: ['data-e'] }); titre();
+  if (!plan) return;
+  function allume(n) { plan.querySelectorAll('[data-k]').forEach(function (x) { var q = +x.dataset.k; x.classList.toggle('ici', q === n); x.classList.toggle('fait', q < n); }); }
+  new IntersectionObserver(function (e) { vu = e[e.length - 1].isIntersecting; if (!vu) k = 0; }).observe(plan); allume(0);
+  setInterval(function () { if (vu) { allume(Math.min(k, 6)); k = (k + 1) % 9; } }, 900); })();
+</script><script>
+// Ordinateur : l'etape suit la colonne des outils. Le repere descend avec le defilement, pour que la derniere etape puisse s'allumer tout en bas.
+(function () { var col = document.querySelector('.recit>div'), C = [].slice.call(document.querySelectorAll('.chap')); if (!matchMedia('(min-width:901px)').matches) return;
+  var choisi = null; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { col.addEventListener(n, function () { choisi = null; }, { passive: true }); });   // onglet clique : il reste allume jusqu'a ce qu'on fasse defiler soi-meme
+  function suivre() { if (choisi) return; var r = col.getBoundingClientRect(), p = col.scrollTop / Math.max(1, col.scrollHeight - col.clientHeight), y = r.top + r.height * (.12 + .78 * p), c = C.filter(function (x) { return x.getBoundingClientRect().top <= y; }).pop() || C[0]; etape(c.id); }
+  col.addEventListener('scroll', suivre, { passive: true }); suivre();
+  // onglets, schema et menu : la page se cale sur le bloc, la colonne sur l'etape
+  function aller(id, sansPage) { var c = document.getElementById(id); choisi = id; etape(id); if (!sansPage) scrollTo({ top: document.querySelector('.recit').getBoundingClientRect().top + scrollY - 82, behavior: 'smooth' }); col.scrollTo({ top: c.offsetTop, behavior: 'smooth' }); }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) { var id = a.getAttribute('href').slice(1); if (C.some(function (c) { return c.id === id; })) a.addEventListener('click', function (e) { e.preventDefault(); ferme(); aller(id, !!a.closest('.fil')); }); });
+  })();
+</script><script>
+(function () { var v = document.querySelector('.pres video'); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { var q = v.play(); if (q) q.catch(function () {}); } else v.pause(); }, { threshold: .35 }).observe(v); })();
+</script><script>
+// Appli Windows : reglee dans l'admin (Pricing), lue en direct. 23/12/2026 (decision du proprietaire) : elle sortira PAYANTE, bientot.
+// desktop_gratuit = 1 : pas encore en vente, « Coming soon » ; 0 : en vente, prix et boutons vers le Microsoft Store.
+// En cas d'echec, le texte ecrit dans la page reste affiche.
 (function () {
-  var OUTILS = {"Modify": ["Image · AI", "Change the picture from a short instruction: colours, clothes, details."], "Auto inpaint": ["Image · AI", "Describe a zone in a few words: the AI finds it and repaints only that zone."], "Remove background": ["Image · AI", "Cuts the subject out cleanly, even hair and fur."], "Upscale": ["Image · AI", "Enlarges the picture and recovers detail, without inventing any."], "Style": ["Image · AI", "Redraws the picture in another art style: painted, anime, low poly…"], "Face fix": ["Image · AI", "Repaints the face with more detail."], "Outfits": ["Image · AI", "Extracts each piece of clothing on a transparent background, ready to reuse."], "Recolor": ["Image · AI", "Recolours one element, described in a few words."], "Age": ["Image · AI", "Makes a character or an object look older or younger."], "Multi-views": ["Image · AI", "Generates six views of the subject from this picture."], "Variants": ["Image · AI", "Creates variations of the picture, with or without keeping its shape."], "Auto symmetry": ["Image · Automatic", "Mirrors one half of the subject onto the other, in one click."], "Clone stamp": ["Image · Manual", "Copies one area of the picture onto another."], "Mask": ["Image · Manual", "Paint a zone by hand, then have only that zone repainted."], "Crop": ["Image · Manual", "Crops the picture to the part you keep."], "Texture variants": ["3D · AI", "New texture variations on the same geometry."], "Sharpen texture": ["3D · AI", "Doubles the texture resolution and sharpens it."], "Re-texture": ["3D · AI", "Repaints the whole texture from the reference image."], "Re-texture a region": ["3D · AI", "Repaints only the part of the model you select."], "Segment parts": ["3D · AI", "Splits the model into separate parts: head, arms, wheels…"], "Smooth": ["3D · Automatic", "Smooths the surface and removes small bumps."], "Triangle count": ["3D · Automatic", "Reduces the model to the number of triangles you choose."], "Subdivide": ["3D · Automatic", "Adds triangles for rounder, smoother shapes."], "Fix normals": ["3D · Automatic", "Repairs faces that point the wrong way."], "Fill holes": ["3D · Automatic", "Closes the holes in the surface."], "Watertight": ["3D · Automatic", "Rebuilds a fully closed shell, ready for 3D printing."], "Pivot": ["3D · Manual", "Places the origin point of the model where you want it."], "Sculpt": ["3D · Manual", "Push, pull and smooth the surface with a brush."], "Paint": ["3D · Manual", "Paint directly on the model."], "clone-texture": ["3D · Manual", "Copies the texture of one area of the model onto another, directly on the surface."], "Explode": ["3D · Automatic", "Breaks the model into pieces for destruction effects. The texture is kept."], "Resize": ["3D · Manual", "Sets the exact size of the model, axis by axis."], "Material adjust": ["3D · Manual", "Tunes brightness, colour, roughness and metal."], "Auto settings": ["3D · AI", "On by default: picks the best options for your subject before generating."], "Quality preset": ["3D · Setting", "From a fast draft to 8K textures."], "Max triangles": ["3D · Setting", "From 50,000 to 10 million triangles."], "Fine geometry": ["3D · Setting", "Finer shapes for thin parts: hair, straw, beams, legs."], "Texture smooth": ["3D · Setting", "Softens noise in the texture."], "Automatic skeleton": ["Rig · AI", "Builds a skeleton that fits the body, whatever the species."], "Move points": ["Rig · Manual", "Drag any skeleton point in the front and side views."], "Add or remove points": ["Rig · Manual", "Add a point where a limb is missing, remove the extra ones."], "Relink bones": ["Rig · Manual", "Choose which point each bone hangs from."], "Undo / redo": ["Rig · Manual", "Every change to the skeleton can be undone."], "Export to Unreal": ["Rig · Export", "Exports with the scale and axes Unreal Engine expects."], "Humans": ["Rig", "Characters on two legs, with arms and head."], "Animals": ["Rig", "Four legs, a tail, a long neck: the skeleton follows the body."], "Insects": ["Rig", "Six or eight legs, antennae and segmented bodies."], "Creatures": ["Rig", "Dragons, monsters, wings and tails."], "Idle": ["Animation", "Standing still, breathing, looking around."], "Walk": ["Animation", "A walking cycle that loops."], "Run": ["Animation", "A running cycle that loops."], "Attack": ["Animation", "An attack move."], "Death": ["Animation", "Collapses onto its side."], "Fly": ["Animation", "A flying cycle, for birds, dragons and winged insects."], "FBX export": ["Animation · Export", "Exports the animated model as FBX for your game engine."], "Extend": ["Image · Manual", "Adds a margin around the picture, 15 % on each side."], "Symmetrize": ["Image · Manual", "Paint the half to keep, then mirror it onto the other side."], "Cut / paste": ["Image · Manual", "Cut or copy a zone, rectangle or lasso, and move it elsewhere."], "paint-image": ["Image · Manual", "Pen, spray, ink, line, smudge, fill and eraser, with selections."], "Blur / sharpen": ["Image · Manual", "Soften or sharpen an area with a brush."], "Brightness": ["Image · Manual", "Adjust the brightness and contrast of the picture."], "Color pick": ["Image · Manual", "Pick a colour from the picture to reuse it."], "Name the zones": ["3D · AI", "Names each part of the model: head, arms, wheels, turret…"], "3D construction stages": ["3D · Automatic", "Builds the model in stages, from the foundations up, for building games."], "Emissive paint": ["3D · Manual", "Paint glowing areas on the model: lights, eyes, runes."], "Select": ["3D · Manual", "Select faces, then move, rotate, scale, duplicate, crop or delete them."], "Re-skin only": ["Rig · AI", "Recomputes how the mesh follows the bones, and keeps your skeleton."], "Adjust bones by hand": ["Rig · Manual", "Drag the joints yourself and save a new rig version, without the AI."], "In place": ["Animation · Viewer", "Keeps the character on the spot while it walks or runs."], "Frame by frame": ["Animation · Viewer", "Step through the clip one frame at a time."], "Import GLB": ["Animation", "Bring in an animated GLB to play and export it."], "Reshape a region": ["3D · AI", "Rebuilds one part of the model from a short description, for example a new head."], "Re-bake from photo": ["3D · Automatic", "Projects the source picture back onto the model for a sharper texture."], "symmetrize-3d": ["3D · Manual", "Mirrors one side of the model onto the other, with a plane you place."], "Decals": ["3D · Manual", "Sticks pictures onto the model: logos, patches, labels."], "recolor-3d": ["3D · Manual", "Changes the colour of the whole model or of one painted part, keeping its lighting."], "Auto-rectify": ["3D · AI", "Redraws the picture in a clean front or 3/4 view before the 3D is built, for better proportions."], "Sharp edges": ["3D · Setting", "Sharper geometry on edges: panel gaps, grilles."], "8K sharpening": ["3D · Setting", "Enlarges and sharpens the texture to 8192 pixels, without inventing detail."], "Normal map": ["3D · Setting", "Adds a relief map for game engines."], "Skin weights": ["Rig · Manual", "See what each bone moves, and repaint it."], "Live preview": ["Animation", "The chosen clip plays on your rig before you generate it."], "Trot": ["Animation", "Diagonal legs together, springy, for four-legged animals."], "Jump": ["Animation", "Hops forward, big leaps or small hops."], "Walk back": ["Animation", "Steps backwards."], "Turns": ["Animation", "Walks while turning left or right, tight or wide."], "Eat": ["Animation", "Lowers the head, chews, looks up."], "Lie down": ["Animation", "Lies down and rests."], "Hit": ["Animation", "Recoils from a blow, then recovers."], "Swim": ["Animation", "Swimming cycles for fish and sea creatures."], "Slither": ["Animation", "Side waves for snakes, up-and-down waves for worms and caterpillars."], "Styles": ["Animation", "Each clip has styles: alert, tired, sneaky, proud, jog, sprint, kick, spin…"], "Species gaits": ["Animation", "A horse gallops, a cat bounds, a rabbit hops, a crab walks sideways: 21 body types."], "AI realism review": ["Animation · AI", "The AI watches each action and adjusts its amplitude and timing to look more natural."]};
-  var bulle = document.getElementById('info-outil');
-  var cat = bulle.querySelector('.cat'), nom = bulle.querySelector('.nom'), desc = bulle.querySelector('.desc');
-  var vignette = bulle.querySelector('img');
-  // image d'un resultat : celle de l'outil si on en a une, sinon celle de son etape
-  var IMAGES_OUTIL = { 'Remove background': 'guerrier-image.jpg', 'Automatic skeleton': 'etape3-rig.jpg' };
-  var IMAGES_CATEGORIE = { 'Image': 'etape1-image.jpg', '3D': 'etape2-3d.jpg', 'Rig': 'etape3-rig.jpg', 'Animation': 'etape4-animation.jpg' };
-  function imagePour(t, categorie) {
-    var f = IMAGES_OUTIL[t] || IMAGES_CATEGORIE[String(categorie).split(' ')[0]] || 'etape2-3d.jpg';
-    return 'screenshots/v2/' + f;
-  }
-  var actif = null;
-  function montrer(li) {
-    var t = li.textContent.trim(), info = OUTILS[li.dataset.outil || t];
-    if (!info) return;
-    actif = li;
-    cat.textContent = info[0]; nom.textContent = t; desc.textContent = info[1];
-    vignette.src = imagePour(li.dataset.outil || t, info[0]);
-    bulle.classList.add('visible');
-    var r = li.getBoundingClientRect(), b = bulle.getBoundingClientRect();
-    var x = Math.max(8, Math.min(window.innerWidth - b.width - 8, r.left + r.width / 2 - b.width / 2));
-    var y = r.top - b.height - 10;
-    if (y < 8) y = r.bottom + 10;
-    bulle.style.left = x + 'px'; bulle.style.top = y + 'px';
-  }
-  function cacher() { actif = null; bulle.classList.remove('visible'); }
-  document.querySelectorAll('.puces li').forEach(function (li) {
-    if (!OUTILS[li.dataset.outil || li.textContent.trim()]) return;
-    li.tabIndex = 0;
-    li.addEventListener('mouseenter', function () { montrer(li); });
-    li.addEventListener('mouseleave', cacher);
-    li.addEventListener('focus', function () { montrer(li); });
-    li.addEventListener('blur', cacher);
-    li.addEventListener('click', function (e) { e.stopPropagation(); actif === li ? cacher() : montrer(li); });
-  });
-  document.addEventListener('click', cacher);
-  window.addEventListener('scroll', cacher, { passive: true });
+  fetch('https://myfabmesh.com/api/pricing')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var p = d && d.prices; if (!p) return;
+      var prix = (Number(p.desktop_prix_centimes) || 8999) / 100;
+      var txt = prix.toLocaleString('en-IE', { style: 'currency', currency: 'EUR' });
+      var bientot = Number(p.desktop_gratuit) !== 0;
+      var bloc = document.getElementById('prix-desktop');
+      var note = document.getElementById('note-desktop');
+      if (bloc) bloc.innerHTML = bientot
+        ? 'Coming soon<small>' + txt + ' one-time, no subscription</small>'
+        : txt + '<small>one-time purchase, no subscription</small>';
+      if (note) note.textContent = bientot ? 'Windows app coming soon' : 'Windows app ' + txt + ' one-time';
+      if (!bientot) [['btn-desktop-haut', 'Get the Windows app'], ['btn-desktop', 'Get it on Microsoft Store']].forEach(function (x) {
+        var b = document.getElementById(x[0]); if (!b) return;
+        b.href = 'https://apps.microsoft.com/detail/9PH6GT8XKQDW'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = x[1];
+      });
+    })
+    .catch(function () {});
 })();
-</script>
-<script>
-// MACHINE A SOUS des etapes : toutes les 15 s, chaque vignette fait descendre
-// le sujet suivant (araignee <-> guerrier), avec un leger decalage de l'une a
-// l'autre. Le sujet suivant est charge 5 s avant. Le compte a rebours ne
-// commence que lorsque les etapes sont a l'ecran (sinon le visiteur arrivait
-// en cours de route) et s'arrete quand elles en sortent.
-(function () {
-  var bobines = [].slice.call(document.querySelectorAll('.bobine'));
-  if (!bobines.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var PERIODE = 15000, DECALAGE = 220;
-  // barre verticale a droite de chaque vignette : pleine au moment ou le
-  // sujet suivant descend, puis repart de zero
-  var minuteurs = bobines.map(function (b) {
-    var m = document.createElement('span'); m.className = 'minuteur'; m.setAttribute('aria-hidden', 'true');
-    m.appendChild(document.createElement('i')); b.appendChild(m); return m;
-  });
-  function relancer(m, delai) {
-    m.classList.remove('court'); void m.offsetHeight;
-    m.firstChild.style.animationDuration = PERIODE + 'ms';
-    m.firstChild.style.animationDelay = (delai || 0) + 'ms';
-    m.classList.add('court');
-  }
-  function tourner() {
-    bobines.forEach(function (b, k) {
-      setTimeout(function () {
-        relancer(minuteurs[k], 0);
-        var panneaux = [].slice.call(b.querySelectorAll(':scope > .panneau'));
-        var actuel = panneaux.find(function (x) { return !x.classList.contains('cache-haut'); });
-        var suivant = panneaux[(panneaux.indexOf(actuel) + 1) % panneaux.length];
-        suivant.classList.add('sans-transition', 'cache-haut');
-        void suivant.offsetHeight;
-        suivant.classList.remove('sans-transition', 'cache-haut');
-        actuel.classList.add('cache-bas');
-        setTimeout(function () {
-          actuel.classList.add('sans-transition'); actuel.classList.remove('cache-bas'); actuel.classList.add('cache-haut');
-          void actuel.offsetHeight; actuel.classList.remove('sans-transition');
-        }, 1000);
-      }, k * DECALAGE);
-    });
-  }
-  var cycle = null, prechargement = null;
-  function demarrer() {
-    if (cycle) return;
-    minuteurs.forEach(function (m, k) { relancer(m, k * DECALAGE); });
-    cycle = setInterval(tourner, PERIODE);
-    if (!prechargement) prechargement = setTimeout(function () { if (window.__prechargerVues) window.__prechargerVues(); }, PERIODE - 5000);
-  }
-  function arreter() {
-    clearInterval(cycle); cycle = null;
-    minuteurs.forEach(function (m) { m.classList.remove('court'); });
-  }
-  var zone = bobines[0].closest('.etapes') || bobines[0];
-  new IntersectionObserver(function (e) { if (e[0].isIntersecting) demarrer(); else arreter(); },
-                           { threshold: 0.5 }).observe(zone);
-})();
-</script>
-<script>
-// Mini fenetre « web ou Windows » en bas a droite : apparait une fois le haut
-// de page passe (ses boutons y sont deja), s'efface sur la section des offres
-// (qui propose les memes), et reste fermee si le visiteur l'a fermee.
-(function () {
-  var f = document.getElementById('essayer'); if (!f) return;
-  var ferme = false;
-  try { ferme = sessionStorage.getItem('essayer-ferme') === '1'; } catch (e) {}
-  if (ferme) { f.remove(); return; }
-  var heroVisible = true, offresVisibles = false;
-  function maj() { f.classList.toggle('cache', heroVisible || offresVisibles); }
-  var hero = document.querySelector('.hero'), offres = document.getElementById('editions');
-  if (hero) new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; maj(); }).observe(hero);
-  else heroVisible = false;
-  if (offres) new IntersectionObserver(function (e) { offresVisibles = e[0].isIntersecting; maj(); }, { threshold: 0.2 }).observe(offres);
-  maj();
-  f.querySelector('.fermer').addEventListener('click', function () {
-    f.classList.add('cache');
-    try { sessionStorage.setItem('essayer-ferme', '1'); } catch (e) {}
-    setTimeout(function () { f.remove(); }, 300);
-  });
-})();
-</script>
-<script>
-// Zoom qui suit le curseur (photo d'etape, pages du carrousel).
-document.querySelectorAll('.zoom').forEach(function (z) {
-  z.addEventListener('mousemove', function (e) {
-    var r = z.getBoundingClientRect(), img = z.querySelector('img');
-    if (img) img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
-  });
-});
 </script>
 <script type="importmap">
 { "imports": { "three": "./lib3d/three.module.js",
@@ -738,9 +382,10 @@ function monter(hote) {
   controls.addEventListener('start', () => { controls.autoRotate = false; });
   let mixer = null; const horloge = new THREE.Clock(); let visible = true;
 
+  let aCadrer = null;
   function taille() {
     const w = hote.clientWidth, h = hote.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (aCadrer) aCadrer();
   }
   new ResizeObserver(taille).observe(hote); taille();
 
@@ -757,33 +402,34 @@ function monter(hote) {
     const rayon = Math.max(dim.x, dim.y, dim.z);
     // recul qui fait tenir le modele en hauteur ET en largeur (un personnage
     // debout depassait en haut de la vignette)
+    // cadrage refait tant que la vue n'a pas de taille (vue inseree puis retiree pendant le chargement)
+    aCadrer = () => { if (!hote.clientWidth || !hote.clientHeight) return; aCadrer = null;
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const recul = 1.25 * Math.max(dim.y / 2 / t, Math.max(dim.x, dim.z) / 2 / (t * camera.aspect)) + Math.max(dim.x, dim.z) / 2;
-    camera.position.set(0.9, 0.45, 1.1).normalize().multiplyScalar(recul);
+    const recul = 0.95 * Math.max(dim.y / 2 / t, Math.max(dim.x, dim.z) / 2 / (t * camera.aspect)) + Math.max(dim.x, dim.z) / 2;
+    camera.position.set(1.1, 0.32, 0.8).normalize().multiplyScalar(recul);
     camera.near = rayon / 100; camera.far = rayon * 20; camera.updateProjectionMatrix();
     controls.target.set(0, 0, 0); controls.update();
-    if (mode === 'rig') {
-      m.traverse((o) => { if (o.isMesh) { o.material.transparent = true; o.material.opacity = 0.45; o.material.depthWrite = false; } });
-      // Os TOUJOURS visibles, quel que soit l'angle : le maillage transparent
-      // etait dessine APRES eux et les recouvrait (plusieurs epaisseurs de
-      // pattes les effacaient), et three.js ecartait parfois l'aide hors de
-      // sa boite de depart. Donc : passe transparente, ordre de rendu apres
-      // le maillage, jamais ecartee.
-      const os = new THREE.SkeletonHelper(m);
-      Object.assign(os.material, { linewidth: 2, depthTest: false, depthWrite: false, transparent: true });
-      os.material.color = new THREE.Color('#5eead4');
-      os.renderOrder = 10; os.frustumCulled = false;
-      scene.add(os);
-    }
-    if (mode === 'anim' && gltf.animations.length) {
-      mixer = new THREE.AnimationMixer(m);
-      mixer.clipAction(gltf.animations[0]).play();
-    }
+    }; aCadrer();
+    // un seul modele, trois presentations : maillage, squelette visible, mouvement (reglable depuis la page)
+    const mats = []; m.traverse((o) => { if (o.isMesh) mats.push(o.material); });
+    const os = new THREE.SkeletonHelper(m);
+    Object.assign(os.material, { linewidth: 2, depthTest: false, depthWrite: false, transparent: true });
+    os.material.color = new THREE.Color('#5eead4'); os.renderOrder = 10; os.frustumCulled = false; scene.add(os);
+    if (gltf.animations.length) mixer = new THREE.AnimationMixer(m);
+    hote.clips = gltf.animations.map((x) => x.name);
+    hote.regler = (md, clip) => {
+      const r = md === 'rig';
+      mats.forEach((x) => { x.transparent = r; x.opacity = r ? 0.45 : 1; x.depthWrite = !r; x.needsUpdate = true; });
+      os.visible = r;
+      if (mixer) { mixer.stopAllAction(); if (md === 'anim') mixer.clipAction(gltf.animations.find((x) => x.name === clip) || gltf.animations[0]).reset().play(); }
+    };
+    hote.regler(mode, hote.dataset.clip);
+    hote.dispatchEvent(new CustomEvent('pret3d'));
     hote.classList.add('pret');
     if (aide) aide.textContent = 'Drag to rotate';
   }, undefined, () => { if (aide) aide.textContent = '3D preview unavailable'; });
 
-  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(hote);
+  new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; }).observe(hote);
   let erreurVue = false;
   renderer.setAnimationLoop(() => {
     // hors ecran, ou sujet cache de la machine a sous : aucun calcul
@@ -799,77 +445,8 @@ function monter(hote) {
 const obs = new IntersectionObserver((entrees) => {
   entrees.forEach((e) => { if (e.isIntersecting) { obs.unobserve(e.target); monter(e.target); } });
 }, { rootMargin: '200px' });
-document.querySelectorAll('.vue3d').forEach((h) => obs.observe(h));
-// le sujet suivant est prepare quelques secondes avant de descendre
-window.__prechargerVues = () => document.querySelectorAll('.vue3d:not([data-monte])')
-  .forEach((h) => { obs.unobserve(h); monter(h); });
-</script>
-<script>
-// Visionneuse des outils : defile seule en boucle (6 s), pause au survol ou au
-// focus, fleches et points ; immobile si l'utilisateur prefere moins d'animations.
-(function () {
-  var c = document.getElementById('carrousel'); if (!c) return;
-  var diapos = [].slice.call(c.querySelectorAll('.diapo'));
-  var points = document.getElementById('car-points');
-  var i = 0, minuterie = null, pause = false, horsVue = true, dejaVu = false;
-  diapos.forEach(function (_, k) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', 'Show slide ' + (k + 1));
-    b.addEventListener('click', function () { montrer(k); relancer(); });
-    points.appendChild(b);
-  });
-  function montrer(k) {
-    i = (k + diapos.length) % diapos.length;
-    diapos.forEach(function (d, j) { d.classList.toggle('active', j === i); });
-    [].forEach.call(points.children, function (b, j) { b.classList.toggle('actif', j === i); });
-    var img = diapos[i].querySelector('img'); if (img) img.loading = 'eager';
-  }
-  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function relancer() {
-    clearInterval(minuterie);
-    if (!calme && !horsVue) minuterie = setInterval(function () { if (!pause) montrer(i + 1); }, 6000);
-  }
-  // ne defile que lorsqu'elle est a l'ecran : le visiteur la voit depuis la
-  // premiere page au lieu d'arriver en cours de route
-  new IntersectionObserver(function (e) {
-    horsVue = !e[0].isIntersecting;
-    if (!horsVue && !dejaVu) { dejaVu = true; montrer(0); }
-    relancer();
-  }, { threshold: 0.5 }).observe(c);
-  document.getElementById('car-prec').addEventListener('click', function () { montrer(i - 1); relancer(); });
-  document.getElementById('car-suiv').addEventListener('click', function () { montrer(i + 1); relancer(); });
-  c.addEventListener('mouseenter', function () { pause = true; });
-  c.addEventListener('mouseleave', function () { pause = false; });
-  c.addEventListener('focusin', function () { pause = true; });
-  c.addEventListener('focusout', function () { pause = false; });
-  montrer(0); relancer();
-})();
-</script>
-<script>
-// Appli Windows : reglee dans l'admin (Pricing), lue en direct. 23/12/2026 (decision du proprietaire) : elle sortira PAYANTE, bientot.
-// desktop_gratuit = 1 : pas encore en vente, « Coming soon » ; 0 : en vente, prix et boutons vers le Microsoft Store.
-// En cas d'echec, le texte ecrit dans la page reste affiche.
-(function () {
-  fetch('https://myfabmesh.com/api/pricing')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      var p = d && d.prices; if (!p) return;
-      var prix = (Number(p.desktop_prix_centimes) || 8999) / 100;
-      var txt = prix.toLocaleString('en-IE', { style: 'currency', currency: 'EUR' });
-      var bientot = Number(p.desktop_gratuit) !== 0;
-      var bloc = document.getElementById('prix-desktop');
-      var note = document.getElementById('note-desktop');
-      if (bloc) bloc.innerHTML = bientot
-        ? 'Coming soon<small>' + txt + ' one-time, no subscription</small>'
-        : txt + '<small>one-time purchase, no subscription</small>';
-      if (note) note.textContent = bientot ? 'Windows app coming soon' : 'Windows app ' + txt + ' one-time';
-      if (!bientot) [['btn-desktop-haut', 'Get the Windows app'], ['btn-desktop', 'Get it on Microsoft Store']].forEach(function (x) {
-        var b = document.getElementById(x[0]); if (!b) return;
-        b.href = 'https://apps.microsoft.com/detail/9PH6GT8XKQDW'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = x[1];
-      });
-    })
-    .catch(function () {});
-})();
+document.querySelectorAll('.vue3d:not(.attente)').forEach((h) => obs.observe(h));
+window.voir3d = (h) => { if (!h.dataset.monte) obs.observe(h); }; if (window.attente3d) window.voir3d(window.attente3d);
 </script>
 </body>
 </html>
