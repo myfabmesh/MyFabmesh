@@ -1,11 +1,11 @@
-# MyFabmesh.AI
+# MyFabmesh.com
 
 **Turn a sentence or a picture into a game-ready 3D model — textured, rigged and animated.**
 
-This repository only hosts the public website of MyFabmesh.AI (landing page, compatibility checker, privacy policy and terms of use).
-MyFabmesh.AI is proprietary software: **its source code is not published here.**
+This repository only hosts the public website of MyFabmesh.com (landing page, compatibility checker, privacy policy and terms of use).
+MyFabmesh.com is proprietary software: **its source code is not published here.**
 
-## Get MyFabmesh.AI
+## Get MyFabmesh.com
 
 - **Windows app** — [Microsoft Store](https://apps.microsoft.com/detail/9PH6GT8XKQDW)
 - **In your browser** — [web app](https://myfabmesh.com/), nothing to install
